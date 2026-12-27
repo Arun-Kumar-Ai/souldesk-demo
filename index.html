@@ -47,13 +47,13 @@ h1,h2,h3{line-height:1.12;margin:0;color:var(--heading)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
 .muted{color:var(--muted)} .small{font-size:.85rem}
 
-/* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+/* nav — hierarchy: brand (black bar) > view tabs (gold underline) > section chips (light strip) */
+header{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.97);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(17,17,17,.14)}
 @media(prefers-color-scheme:dark){header{background:rgba(10,10,10,.97)}}
-.nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:#fff}
-.logo-mark{width:40px;height:40px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;color:#111;box-shadow:var(--shadow-sm)}
-.logo-mark svg{width:30px;height:30px;display:block}
+.nav{display:flex;align-items:center;gap:14px;padding:0 20px;flex-wrap:wrap;min-height:62px}
+.logo{order:1;display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.22rem;letter-spacing:-.02em;color:#fff;padding:10px 0}
+.logo-mark{width:38px;height:38px;flex:none;border-radius:11px;background:#fff;display:grid;place-items:center;color:#111;box-shadow:var(--shadow-sm)}
+.logo-mark svg{width:28px;height:28px;display:block}
 .logo-mark .s-path{stroke:currentColor}
 .logo-mark .s-dot{fill:var(--accent)}
 .logo-mark .s-desk{stroke:var(--accent)}
@@ -63,26 +63,45 @@ footer .logo-mark svg{width:25px;height:25px}
 .foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:1.1rem;color:var(--ink);letter-spacing:-.02em}
 .foot-logo em{font-style:normal;color:var(--accent-d)}
 
-/* section jump-nav */
-.secnav{border-top:1px solid rgba(255,255,255,.12)}
-.secnav-inner{display:flex;align-items:center;gap:10px;padding:9px 0}
-.secnav-label{flex:none;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A8A39A}
-.secnav-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+/* section jump-nav — deliberately secondary: small outline chips on a light strip */
+.secnav{background:var(--bg2);border-bottom:1px solid var(--line)}
+.secnav-inner{display:flex;align-items:center;gap:10px;padding:8px 20px}
+.secnav-label{flex:none;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.secnav-scroll{flex:1;min-width:0;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
 .secnav-scroll::-webkit-scrollbar{display:none}
-.secnav-group{display:none;gap:8px}
+.secnav-group{display:none;gap:7px}
 .secnav-group.active{display:flex}
-.sec-chip{flex:none;min-height:38px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#EDE9E0;border-radius:999px;padding:7px 15px;font-weight:700;font-size:.86rem;white-space:nowrap;transition:.2s}
-.sec-chip:hover{border-color:var(--accent);color:#fff}
-.sec-chip.active{background:#fff;border-color:#fff;color:#111}
-[id]{scroll-margin-top:132px}
-@media(max-width:640px){[id]{scroll-margin-top:186px}.secnav-label{display:none}}
+.sec-chip{flex:none;min-height:34px;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 13px;font-weight:600;font-size:.81rem;white-space:nowrap;transition:color .2s,border-color .2s,background .2s}
+.sec-chip:hover{border-color:var(--accent);color:var(--ink)}
+.sec-chip.active{background:var(--primary);border-color:var(--primary);color:var(--on-primary);font-weight:700}
+.sec-chip:focus-visible,.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[id]{scroll-margin-top:126px}
 .logo span em{font-style:normal;color:var(--accent)}
-.demo-badge{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(200,169,106,.18);color:#E3CFA3;padding:5px 10px;border-radius:999px;border:1px dashed rgba(200,169,106,.6)}
+.demo-badge{order:3;flex:none;display:inline-flex;align-items:center;gap:6px;font-size:.62rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:rgba(200,169,106,.1);color:#D9BE8C;padding:4px 9px;border-radius:999px;border:1px solid rgba(200,169,106,.38)}
+.demo-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
 .dash-head .demo-badge{background:var(--accent-soft);color:var(--accent-d);border-color:var(--accent)}
-.tabs{margin-left:auto;display:flex;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
-.tabs button{border:0;background:transparent;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;color:#D8D4CC;transition:.2s}
-.tabs button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
-@media(max-width:640px){.tabs{margin-left:0;width:100%}.tabs button{flex:1;padding:9px 6px;font-size:.82rem}}
+/* view switcher — underline tabs, visually unlike the chips below */
+.tabs{order:2;margin-left:auto;align-self:stretch;display:flex;gap:2px}
+.tabs button{position:relative;border:0;background:transparent;padding:0 18px;font-weight:700;font-size:.92rem;color:#A8A39A;transition:color .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.tabs button svg{width:17px;height:17px;flex:none}
+.tabs button::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--accent);opacity:0;transform:scaleX(.55);transition:opacity .25s,transform .25s}
+.tabs button:hover{color:#EDE9E0}
+.tabs button[aria-selected="true"]{color:#fff}
+.tabs button[aria-selected="true"]::after{opacity:1;transform:scaleX(1)}
+@media(max-width:640px){
+  [id]{scroll-margin-top:166px}
+  .nav{min-height:0;padding:6px 20px 0;gap:10px}
+  .logo{font-size:1.12rem;padding:6px 0}
+  .logo-mark{width:34px;height:34px;border-radius:10px}
+  .logo-mark svg{width:25px;height:25px}
+  .demo-badge{order:2;margin-left:auto}
+  .demo-badge .badge-extra{display:none}
+  .tabs{order:3;margin:4px 0 0;width:100%;border-top:1px solid rgba(255,255,255,.09)}
+  .tabs button{flex:1;min-width:0;padding:13px 2px;font-size:.82rem;gap:6px}
+  .tabs button svg{width:15px;height:15px}
+  .tabs button::after{left:10px;right:10px}
+  .secnav-label{display:none}
+}
 
 .view{display:none}
 .view.active{display:block;animation:fade .35s ease}
@@ -461,11 +480,11 @@ input[type=date]{padding:12px 14px;border:1px solid var(--line);border-radius:12
 <header>
   <div class="wrap nav">
     <div class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path class="s-path" d="M32 15c-2.2-3.2-6-4.8-9.8-4.8C16.9 10.2 13 13.2 13 17.6c0 8.6 20 5.4 20 12.6 0 4.6-4.4 7.6-10.2 7.6-4.4 0-8.4-1.9-10.4-5.2" stroke-width="4.4" stroke-linecap="round"/><circle class="s-dot" cx="36.5" cy="10.5" r="3.4"/><path class="s-desk" d="M11 41.5h26" stroke-width="3" stroke-linecap="round"/></svg></span><span>Soul<em>Desk</em></span></div>
-    <span class="demo-badge">MVP Demo · Sample data</span>
+    <span class="demo-badge">Demo<span class="badge-extra">· Sample data</span></span>
     <nav class="tabs" role="tablist" aria-label="Demo views">
-      <button role="tab" aria-selected="true" data-view="landing">Overview</button>
-      <button role="tab" aria-selected="false" data-view="hr">HR Dashboard</button>
-      <button role="tab" aria-selected="false" data-view="employee">Employee</button>
+      <button role="tab" aria-selected="true" data-view="landing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Overview</button>
+      <button role="tab" aria-selected="false" data-view="hr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>HR Dashboard</button>
+      <button role="tab" aria-selected="false" data-view="employee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Employee</button>
     </nav>
   </div>
   <div class="secnav">
