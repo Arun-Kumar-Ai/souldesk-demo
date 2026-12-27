@@ -422,6 +422,38 @@ input[type=date]{padding:12px 14px;border:1px solid var(--line);border-radius:12
 .fam-privacy p{margin:0 0 12px;opacity:.88;font-size:.94rem}
 .fam-privacy ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:.92rem}
 .fam-privacy li::before{content:"🔒 ";font-size:.82rem}
+
+/* bank benefits */
+.bank-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.bank-compare{grid-template-columns:1fr}}
+.bank-rate{border:1px solid var(--line);background:var(--card2);border-radius:18px;padding:20px}
+.bank-rate.partner{background:linear-gradient(140deg,var(--navy),#2A251C);color:#F2F0EA;border-color:var(--navy2)}
+.bank-rate.partner h4{color:#fff}
+.bank-rate .rate{font-weight:800;letter-spacing:-.02em;font-size:2.5rem;line-height:1;margin:8px 0}
+.bank-rate.partner .rate{color:#D9BE8C}
+.bank-rate p{margin:0;color:var(--muted);font-size:.9rem}
+.bank-rate.partner p{color:#D8D4CC}
+.bank-save{margin-top:14px;background:var(--accent-soft);border:1.5px solid var(--amber);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+.bank-save b{font-size:1.35rem;color:var(--accent-d)}
+.bank-banks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:850px){.bank-banks{grid-template-columns:1fr}}
+.bank-card{border:1px solid var(--line);background:var(--card2);border-radius:var(--radius);padding:20px;text-align:left;width:100%;color:var(--ink)}
+.bank-card[aria-pressed="true"]{border:2px solid var(--primary);box-shadow:var(--shadow-sm)}
+.bank-card .mark{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#D9BE8C;display:grid;place-items:center;font-weight:800;font-size:1.1rem;margin-bottom:12px}
+.bank-card b{display:block;font-size:1.05rem}
+.bank-card span{color:var(--muted);font-size:.88rem}
+.bank-card .offer{margin-top:12px;font-weight:800;color:var(--accent-d);font-size:.92rem}
+.bank-perks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.bank-perks{grid-template-columns:1fr}}
+.bank-perk{display:flex;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.bank-perk .ic{font-size:1.35rem;line-height:1.2}
+.bank-perk b{display:block}.bank-perk span{color:var(--muted);font-size:.88rem}
+.bank-result{display:none;margin-top:14px;border-radius:14px;padding:16px;font-weight:600}
+.bank-result.show{display:block}
+.bank-result.ok{background:var(--primary-soft);border:1.5px solid var(--accent)}
+.bank-result.no{background:var(--accent-soft);border:1.5px solid var(--amber)}
+.bank-disclaimer{font-size:.82rem;color:var(--muted);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin-top:16px}
+#bank-apply:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 </style>
 </head>
 <body>
@@ -461,6 +493,7 @@ input[type=date]{padding:12px 14px;border:1px solid var(--line);border-radius:12
           <button class="sec-chip" data-target="emp-past">Past winners</button>
           <button class="sec-chip" data-target="emp-credits">Your credits</button>
           <button class="sec-chip" data-target="emp-family">👨‍👩‍👧 Family</button>
+          <button class="sec-chip" data-target="emp-bank">🏦 Bank benefits</button>
           <button class="sec-chip" data-target="emp-moments">My moments</button>
           <button class="sec-chip" data-target="emp-kudos">Kudos</button>
         </nav>
@@ -659,6 +692,12 @@ input[type=date]{padding:12px 14px;border:1px solid var(--line);border-radius:12
         </div>
         <p class="small muted" style="margin:14px 0 0">Suggested next step: a Platform Eng. adventure day + skip-level listening session. <button class="cancel" style="color:var(--primary)" id="suggest-btn">Add to plan (demo)</button></p>
       </div>
+    </div>
+
+
+    <div class="panel" style="margin-bottom:16px">
+      <h3>🏦 Bank benefits — financial wellbeing, zero cost to you</h3>
+      <p class="sub" style="margin-bottom:0">Through SoulDesk's partner banks, employees unlock preferential personal-loan and home-loan rates negotiated by SoulDesk — the bank deals with SoulDesk, the employee deals only with SoulDesk. Financial stress is a silent driver of attrition; lower EMIs ease it without adding a rupee to your budget: the benefit is funded by the bank partnership, not the employer. You see aggregate uptake only (e.g. “31% used a bank benefit”) — never who borrowed, how much, or anyone's salary or financial data.</p>
     </div>
 
     <div class="panel" style="margin-bottom:16px" id="hr-voting">
@@ -953,6 +992,91 @@ input[type=date]{padding:12px 14px;border:1px solid var(--line);border-radius:12
             <li>Delete your family profile anytime; plans and photos go with it</li>
           </ul>
         </div>
+      </div>
+    </section>
+
+
+    <section class="block" style="padding-top:34px" id="emp-bank">
+      <div class="sec-head" style="margin-bottom:18px">
+        <div class="eyebrow">Bank benefits · Financial wellbeing</div>
+        <h2 class="serif">Your company has SoulDesk. Your loan rate knows it.</h2>
+        <p>Normally, a few months into a job, banks start calling with personal-loan offers priced on your salary — at the standard market rate. SoulDesk partners with banks upfront and negotiates preferential rates for employees of SoulDesk companies. The dealing is between SoulDesk and the bank; from your side, you deal only with SoulDesk. Work somewhere without SoulDesk, and it's the normal rate. Sample rates below.</p>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <h3 class="serif" style="font-size:1.5rem">See what the partner rate saves you</h3>
+        <p class="sub">Drag the sliders — EMI, total interest and your saving update live. Illustrative sample rates only.</p>
+        <div class="roi">
+          <div>
+            <div class="slider-row"><div class="top"><label for="bank-amt">Loan amount</label><output id="bank-amt-out">₹5,00,000</output></div>
+              <input type="range" id="bank-amt" min="50000" max="2500000" step="25000" value="500000"></div>
+            <div class="slider-row"><div class="top"><label for="bank-tenure">Tenure</label><output id="bank-tenure-out">36 months</output></div>
+              <input type="range" id="bank-tenure" min="12" max="60" step="6" value="36"></div>
+            <p class="small muted" style="margin:0">Why cheaper? The bank gets verified, salaried customers through one trusted channel instead of chasing individuals — and passes part of that saving back as a lower rate. SoulDesk negotiates it; you just benefit.</p>
+          </div>
+          <div>
+            <div class="bank-compare">
+              <div class="bank-rate partner">
+                <h4>With SoulDesk · Partner rate</h4>
+                <div class="rate">9.9% <span style="font-size:.95rem">p.a.</span></div>
+                <p>EMI <b id="bank-emi-partner" style="color:#fff">—</b><br>Total interest <b id="bank-int-partner" style="color:#fff">—</b></p>
+              </div>
+              <div class="bank-rate">
+                <h4>Without SoulDesk · Standard rate</h4>
+                <div class="rate">13.5% <span style="font-size:.95rem">p.a.</span></div>
+                <p>EMI <b id="bank-emi-standard">—</b><br>Total interest <b id="bank-int-standard">—</b></p>
+              </div>
+            </div>
+            <div class="bank-save"><span><strong>You save</strong><br><span class="small muted" id="bank-save-note">over the full tenure</span></span><b id="bank-save-amt">—</b></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bank-banks" style="margin-bottom:16px" role="group" aria-label="Partner banks (sample)">
+        <button class="bank-card" data-bank="Partner Bank A" aria-pressed="true"><span class="mark">A</span><b>Partner Bank A</b><span>Sample partner · personal loans &amp; salary accounts</span><div class="offer">9.9% p.a. personal loan · zero processing fee*</div></button>
+        <button class="bank-card" data-bank="Partner Bank B" aria-pressed="false"><span class="mark">B</span><b>Partner Bank B</b><span>Sample partner · home loans &amp; credit cards</span><div class="offer">8.4% p.a. home loan · lifetime-free card*</div></button>
+        <button class="bank-card" data-bank="Partner Bank C" aria-pressed="false"><span class="mark">C</span><b>Partner Bank C</b><span>Sample partner · planning &amp; investments</span><div class="offer">Free financial-planning session every year*</div></button>
+      </div>
+
+      <div class="grid2" style="margin-bottom:16px">
+        <div class="panel">
+          <h3>Check your eligibility (demo)</h3>
+          <p class="sub">A 30-second indicative check. Nothing is sent anywhere in this demo.</p>
+          <div style="display:grid;gap:14px">
+            <label>Monthly take-home salary band
+              <select id="bank-salary"><option value="0">Under ₹40,000</option><option value="1" selected>₹40,000 – ₹80,000</option><option value="2">₹80,000 – ₹1,50,000</option><option value="3">Above ₹1,50,000</option></select>
+            </label>
+            <label>Time in current job
+              <select id="bank-job"><option value="0">Under 6 months</option><option value="1" selected>6 – 12 months</option><option value="2">1 – 3 years</option><option value="3">Over 3 years</option></select>
+            </label>
+            <button class="btn btn-primary" id="bank-check" style="width:100%">Check eligibility (demo)</button>
+            <div class="bank-result" id="bank-elig-result" role="status"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Apply through SoulDesk (demo)</h3>
+          <p class="sub" id="bank-apply-sub">Applying to Partner Bank A at the 9.9% partner rate. You deal with SoulDesk — we coordinate with the bank.</p>
+          <div style="display:grid;gap:14px">
+            <button class="fam-toggle" id="bank-consent" aria-pressed="false">
+              <span><b>I consent to employment verification only</b><span>SoulDesk confirms to the bank that you work here and your tenure band. No salary slips, no financial data to your employer, nothing else shared.</span></span>
+              <span class="fam-switch" aria-hidden="true"></span>
+            </button>
+            <button class="btn btn-accent" id="bank-apply" style="width:100%" disabled>Apply at partner rate (demo)</button>
+            <div class="bank-result ok" id="bank-apply-result" role="status"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0">
+        <h3>More than loans — the full bank-benefits shelf</h3>
+        <p class="sub">Negotiated once by SoulDesk, available to every employee while your company is on SoulDesk.</p>
+        <div class="bank-perks">
+          <div class="bank-perk"><span class="ic" aria-hidden="true">🏠</span><div><b>Home loan at 8.4% p.a.*</b><span>Preferential rate vs ~9.1% standard, with faster sanction for verified employees.</span></div></div>
+          <div class="bank-perk"><span class="ic" aria-hidden="true">💳</span><div><b>Lifetime-free credit card</b><span>No annual fee, lounge access and cashback — issued on employment verification.</span></div></div>
+          <div class="bank-perk"><span class="ic" aria-hidden="true">💼</span><div><b>Salary-account perks</b><span>Zero-balance account, higher ATM limits, free demand drafts and priority support.</span></div></div>
+          <div class="bank-perk"><span class="ic" aria-hidden="true">🧭</span><div><b>Free financial planning</b><span>One session a year with a certified planner — goals, insurance gaps, investments. No product pushing.</span></div></div>
+        </div>
+        <div class="bank-disclaimer"><strong>Please read:</strong> SoulDesk is not a bank or a lender and does not sanction or disburse loans — partner banks do, subject to their credit assessment and approval. All rates, fees and offers shown are illustrative samples for this MVP demo, not real offers; actual rates depend on the bank, your credit profile and prevailing market rates. Your consent is required before anything is shared, and only employment verification is shared with the bank. Your employer never sees your salary, loan, or any financial data — HR sees aggregate uptake only. If you leave a SoulDesk company, preferential rates on new loans end; existing loans continue on their agreed terms with the bank.</div>
       </div>
     </section>
 
@@ -1677,6 +1801,80 @@ input[type=date]{padding:12px 14px;border:1px solid var(--line);border-radius:12
     var c=document.getElementById('kudos-count'); c.textContent=+c.textContent+1;
     showToast('Kudos sent (demo) — belonging +1.');
   });
+
+  /* ===== bank benefits ===== */
+  var bankPartnerRate=9.9, bankStandardRate=13.5, bankSelected='Partner Bank A';
+  function bankEmi(principal,annualRate,months){
+    var r=annualRate/1200;
+    return principal*r*Math.pow(1+r,months)/(Math.pow(1+r,months)-1);
+  }
+  function bankCalc(){
+    var amt=+document.getElementById('bank-amt').value;
+    var months=+document.getElementById('bank-tenure').value;
+    document.getElementById('bank-amt-out').textContent='₹'+fmt(amt);
+    document.getElementById('bank-tenure-out').textContent=months+' months ('+(months/12).toFixed(months%12?1:0)+' yrs)';
+    var ep=bankEmi(amt,bankPartnerRate,months), es=bankEmi(amt,bankStandardRate,months);
+    var ip=ep*months-amt, is=es*months-amt;
+    document.getElementById('bank-emi-partner').textContent='₹'+fmt(Math.round(ep))+'/mo';
+    document.getElementById('bank-int-partner').textContent='₹'+fmt(Math.round(ip));
+    document.getElementById('bank-emi-standard').textContent='₹'+fmt(Math.round(es))+'/mo';
+    document.getElementById('bank-int-standard').textContent='₹'+fmt(Math.round(is));
+    document.getElementById('bank-save-amt').textContent='₹'+fmt(Math.round(is-ip));
+    document.getElementById('bank-save-note').textContent='over '+months+' months · ₹'+fmt(Math.round(es-ep))+' less every month vs the standard rate';
+  }
+  document.getElementById('bank-amt').addEventListener('input',bankCalc);
+  document.getElementById('bank-tenure').addEventListener('input',bankCalc);
+  bankCalc();
+
+  document.querySelectorAll('.bank-card').forEach(function(card){
+    card.addEventListener('click',function(){
+      document.querySelectorAll('.bank-card').forEach(function(c){c.setAttribute('aria-pressed','false')});
+      card.setAttribute('aria-pressed','true');
+      bankSelected=card.dataset.bank;
+      document.getElementById('bank-apply-sub').textContent=
+        'Applying to '+bankSelected+' at the preferential SoulDesk partner rate. You deal with SoulDesk — we coordinate with the bank.';
+      showToast(bankSelected+' selected (sample partner).');
+    });
+  });
+
+  document.getElementById('bank-check').addEventListener('click',function(){
+    var sal=+document.getElementById('bank-salary').value;
+    var job=+document.getElementById('bank-job').value;
+    var amt=+document.getElementById('bank-amt').value;
+    var box=document.getElementById('bank-elig-result');
+    var monthlyMid=[30000,60000,115000,200000][sal];
+    var emi=bankEmi(amt,bankPartnerRate,+document.getElementById('bank-tenure').value);
+    box.className='bank-result show '+(job>=1&&sal>=1&&emi<=monthlyMid*0.5?'ok':'no');
+    if(job<1){
+      box.textContent='Almost there — partner banks usually want 6+ months in the current job. Your preferential rate unlocks automatically once you cross that; SoulDesk will nudge you.';
+    }else if(sal<1){
+      box.textContent='For this salary band, partner banks typically start with a smaller amount or a salary-account benefit first. Try a lower loan amount above, or start with the free planning session.';
+    }else if(emi>monthlyMid*0.5){
+      box.textContent='This EMI (₹'+fmt(Math.round(emi))+'/mo) is over half your salary band midpoint — banks usually cap EMIs near 50% of take-home. Reduce the amount or extend the tenure above and check again.';
+    }else{
+      box.textContent='✓ Indicatively eligible for ₹'+fmt(amt)+' at the '+bankPartnerRate+'% partner rate (EMI ₹'+fmt(Math.round(emi))+'/mo). Final approval is the bank\u2019s, after its credit assessment. (Demo — nothing was checked or sent.)';
+    }
+  });
+
+  var bankConsent=false;
+  document.getElementById('bank-consent').addEventListener('click',function(){
+    bankConsent=!bankConsent;
+    this.setAttribute('aria-pressed',bankConsent?'true':'false');
+    document.getElementById('bank-apply').disabled=!bankConsent;
+    if(bankConsent)showToast('Consent noted (demo): employment verification only.');
+  });
+  document.getElementById('bank-apply').addEventListener('click',function(){
+    if(!bankConsent){showToast('Consent to employment verification is required first.');return;}
+    var amt=+document.getElementById('bank-amt').value;
+    var months=+document.getElementById('bank-tenure').value;
+    var emi=Math.round(bankEmi(amt,bankPartnerRate,months));
+    var ref='SD-BANK-'+Math.floor(1000+Math.random()*9000);
+    var box=document.getElementById('bank-apply-result');
+    box.className='bank-result show ok';
+    box.textContent='Application started with '+bankSelected+' via SoulDesk (demo) · Ref '+ref+' · ₹'+fmt(amt)+' over '+months+' months at '+bankPartnerRate+'% p.a., EMI ₹'+fmt(emi)+'/mo. Next: the bank does its credit assessment and contacts you directly. Your employer is not informed. Nothing was really submitted.';
+    showToast('Bank application started via SoulDesk (demo): '+ref);
+  });
+
 })();
 </script>
 </body>
