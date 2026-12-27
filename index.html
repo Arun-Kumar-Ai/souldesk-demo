@@ -4,35 +4,37 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='12' fill='%23111111'/%3E%3Cpath d='M32 15c-2.2-3.2-6-4.8-9.8-4.8C16.9 10.2 13 13.2 13 17.6c0 8.6 20 5.4 20 12.6 0 4.6-4.4 7.6-10.2 7.6-4.4 0-8.4-1.9-10.4-5.2' fill='none' stroke='%23FFFFFF' stroke-width='4.4' stroke-linecap='round'/%3E%3Ccircle cx='36.5' cy='10.5' r='3.4' fill='%23C8A96A'/%3E%3Cpath d='M11 41.5h26' stroke='%23C8A96A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 <title>SoulDesk — Turn Attrition into Retention</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* SoulDesk palette: midnight indigo + indigo-violet primary, coral accent, teal success */
-  --bg:#F7F8FC; --bg2:#ECEEF6; --card:#ffffff; --card2:#F8FAFC;
-  --ink:#1E293B; --heading:#141B34; --muted:#64748B; --line:#E2E8F0;
-  --primary:#5B5BD6; --primary-d:#4646B8; --violet:#8B8BF5; --primary-soft:#EEEEFC;
-  --navy:#141B34; --navy2:#1B2340; --accent:#FF6B5B; --accent-d:#D93F2B; --accent-soft:#FFE9E6;
-  --teal:#0E9F8A; --amber:#F59E0B; --good:#0B7A67; --warn:#B45309; --bad:#D92D20;
-  --shadow:0 18px 45px rgba(20,27,52,.12); --shadow-sm:0 6px 20px rgba(20,27,52,.08);
+  /* SoulDesk palette: black & white editorial, one muted-gold accent */
+  --bg:#FAFAF8; --bg2:#EFEDE7; --card:#ffffff; --card2:#FAFAF8;
+  --ink:#1A1A1A; --heading:#111111; --muted:#625E56; --line:#E5E1D8;
+  --primary:#111111; --primary-d:#000000; --violet:#B4AEA1; --primary-soft:#F0EEE7;
+  --navy:#111111; --navy2:#1F1F1F; --accent:#C8A96A; --accent-d:#7A5C28; --accent-soft:#F3EAD8;
+  --teal:#A8854A; --amber:#C8A96A; --good:#3E6B34; --warn:#8C6F36; --bad:#9B2C2C;
+  --on-primary:#FFFFFF; --on-accent:#FFFFFF;
+  --shadow:0 18px 45px rgba(17,17,17,.12); --shadow-sm:0 6px 20px rgba(17,17,17,.08);
   --radius:16px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --bg:#0D1226; --bg2:#1B2340; --card:#161E38; --card2:#1B2340;
-    --ink:#EEF0FA; --heading:#F2F4FC; --muted:#A5AEC7; --line:#2A3355;
-    --primary:#6366F1; --primary-d:#A5B4FC; --violet:#A5B4FC; --primary-soft:#232A4D;
-    --navy:#141B34; --navy2:#1B2340; --accent:#FF7A6B; --accent-d:#FF9A8A; --accent-soft:#3D2422;
-    --teal:#12A594; --amber:#FBBF24; --good:#34D399; --warn:#FBBF24; --bad:#F97066;
-    --shadow:0 18px 45px rgba(0,0,0,.4); --shadow-sm:0 6px 20px rgba(0,0,0,.32);
+    --bg:#0E0E0E; --bg2:#1C1B18; --card:#171716; --card2:#1C1B18;
+    --ink:#F2F0EA; --heading:#FFFFFF; --muted:#A8A39A; --line:#2C2A26;
+    --primary:#EDE9E0; --primary-d:#D9BE8C; --violet:#6B665C; --primary-soft:#26241F;
+    --navy:#161616; --navy2:#242424; --accent:#C8A96A; --accent-d:#D9BE8C; --accent-soft:#2E2A20;
+    --teal:#8C6F36; --amber:#C8A96A; --good:#8FBF7F; --warn:#D9BE8C; --bad:#F08A80;
+    --on-primary:#111111; --on-accent:#111111;
+    --shadow:0 18px 45px rgba(0,0,0,.45); --shadow-sm:0 6px 20px rgba(0,0,0,.35);
   }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media(prefers-color-scheme:dark){.btn-primary:hover{background:#4F46E5}}
+@media(prefers-color-scheme:dark){.btn-primary:hover{background:#FFFFFF}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important;animation:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.55;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
@@ -46,16 +48,39 @@ h1,h2,h3{line-height:1.12;margin:0;color:var(--heading)}
 .muted{color:var(--muted)} .small{font-size:.85rem}
 
 /* nav */
-header{position:sticky;top:0;z-index:50;background:rgba(20,27,52,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
-@media(prefers-color-scheme:dark){header{background:rgba(11,16,35,.97)}}
+header{position:sticky;top:0;z-index:50;background:rgba(17,17,17,.97);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+@media(prefers-color-scheme:dark){header{background:rgba(10,10,10,.97)}}
 .nav{display:flex;align-items:center;gap:14px;padding:12px 0;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:#fff}
-.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--primary),var(--accent));display:grid;place-items:center;color:#fff;font-weight:800;letter-spacing:-.02em;font-size:1.15rem;box-shadow:var(--shadow-sm)}
+.logo-mark{width:40px;height:40px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;color:#111;box-shadow:var(--shadow-sm)}
+.logo-mark svg{width:30px;height:30px;display:block}
+.logo-mark .s-path{stroke:currentColor}
+.logo-mark .s-dot{fill:var(--accent)}
+.logo-mark .s-desk{stroke:var(--accent)}
+footer .logo-mark{background:#111;color:#fff;width:34px;height:34px;border-radius:10px}
+footer .logo-mark svg{width:25px;height:25px}
+@media(prefers-color-scheme:dark){footer .logo-mark{background:#fff;color:#111}}
+.foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-weight:800;font-size:1.1rem;color:var(--ink);letter-spacing:-.02em}
+.foot-logo em{font-style:normal;color:var(--accent-d)}
+
+/* section jump-nav */
+.secnav{border-top:1px solid rgba(255,255,255,.12)}
+.secnav-inner{display:flex;align-items:center;gap:10px;padding:9px 0}
+.secnav-label{flex:none;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#A8A39A}
+.secnav-scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px}
+.secnav-scroll::-webkit-scrollbar{display:none}
+.secnav-group{display:none;gap:8px}
+.secnav-group.active{display:flex}
+.sec-chip{flex:none;min-height:38px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#EDE9E0;border-radius:999px;padding:7px 15px;font-weight:700;font-size:.86rem;white-space:nowrap;transition:.2s}
+.sec-chip:hover{border-color:var(--accent);color:#fff}
+.sec-chip.active{background:#fff;border-color:#fff;color:#111}
+[id]{scroll-margin-top:132px}
+@media(max-width:640px){[id]{scroll-margin-top:186px}.secnav-label{display:none}}
 .logo span em{font-style:normal;color:var(--accent)}
-.demo-badge{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,107,91,.16);color:#FFB4A8;padding:5px 10px;border-radius:999px;border:1px dashed rgba(255,107,91,.55)}
+.demo-badge{font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(200,169,106,.18);color:#E3CFA3;padding:5px 10px;border-radius:999px;border:1px dashed rgba(200,169,106,.6)}
 .dash-head .demo-badge{background:var(--accent-soft);color:var(--accent-d);border-color:var(--accent)}
 .tabs{margin-left:auto;display:flex;gap:6px;background:rgba(255,255,255,.08);padding:5px;border-radius:999px;border:1px solid rgba(255,255,255,.14);flex-wrap:wrap}
-.tabs button{border:0;background:transparent;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;color:#C7CBDD;transition:.2s}
+.tabs button{border:0;background:transparent;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;color:#D8D4CC;transition:.2s}
 .tabs button[aria-selected="true"]{background:#fff;color:var(--navy);box-shadow:var(--shadow-sm)}
 @media(max-width:640px){.tabs{margin-left:0;width:100%}.tabs button{flex:1;padding:9px 6px;font-size:.82rem}}
 
@@ -64,22 +89,22 @@ header{position:sticky;top:0;z-index:50;background:rgba(20,27,52,.97);backdrop-f
 @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 /* hero */
-.hero{margin-top:28px;padding:52px 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#2B2B6B 100%);border:1px solid var(--navy2);border-radius:28px;color:#fff;box-shadow:var(--shadow)}
+.hero{margin-top:28px;padding:52px 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#2A251C 100%);border:1px solid var(--navy2);border-radius:28px;color:#fff;box-shadow:var(--shadow)}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding:36px 26px}}
 .eyebrow{font-weight:800;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--primary)}
 .hero h1{font-size:clamp(2.5rem,6vw,4.3rem);margin:14px 0 18px;color:#fff}
-.hero .eyebrow{color:#FF9A8A}
+.hero .eyebrow{color:#D9BE8C}
 .hero h1 .accent{color:var(--accent)}
-.hero p.lead{font-size:1.13rem;color:#C7CBDD;max-width:34rem;margin:0 0 26px}
+.hero p.lead{font-size:1.13rem;color:#D8D4CC;max-width:34rem;margin:0 0 26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:13px 24px;font-weight:800;font-size:.95rem;border:1px solid transparent;transition:.2s;text-decoration:none}
-.btn-primary{background:var(--primary);color:#fff;box-shadow:0 10px 24px rgba(91,91,214,.32)}
-.btn-accent{background:var(--accent-d);color:#fff;box-shadow:0 10px 24px rgba(255,107,91,.35)}
-.btn-accent:hover{background:#C2341F;transform:translateY(-1px)}
+.btn-primary{background:var(--primary);color:var(--on-primary);box-shadow:0 10px 24px rgba(17,17,17,.28)}
+.btn-accent{background:var(--accent-d);color:var(--on-accent);box-shadow:0 10px 24px rgba(122,92,40,.35)}
+.btn-accent:hover{background:#63491F;transform:translateY(-1px)}
 .btn-primary:hover{background:var(--primary-d);transform:translateY(-1px)}
 .btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .btn-row{display:flex;gap:12px;flex-wrap:wrap}
-.hero-note{margin-top:16px;font-size:.85rem;color:#A5AEC7}
+.hero-note{margin-top:16px;font-size:.85rem;color:#A8A39A}
 .hero .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
 .hero .btn-ghost:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.08)}
 .hero-img{position:relative}
@@ -115,7 +140,7 @@ section.block{padding:52px 0 10px}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:800px){.steps{grid-template-columns:1fr}}
-.step{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#EEF0FA;border:1px solid var(--navy2);border-radius:var(--radius);padding:26px}
+.step{background:linear-gradient(150deg,var(--navy),var(--navy2));color:#F2F0EA;border:1px solid var(--navy2);border-radius:var(--radius);padding:26px}
 .step h3{color:#fff}
 .step .n{font-weight:800;letter-spacing:-.02em;font-size:2rem;color:var(--accent)}
 .step h3{margin:8px 0}.step p{margin:0;opacity:.82;font-size:.95rem}
@@ -131,7 +156,7 @@ section.block{padding:52px 0 10px}
 .price ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;font-size:.94rem;color:var(--muted)}
 .price li::before{content:"✓ ";color:var(--good);font-weight:800}
 .price .btn{margin-top:auto}
-.pop{position:absolute;top:-13px;right:20px;background:var(--accent-d);color:#fff;font-size:.72rem;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.06em}
+.pop{position:absolute;top:-13px;right:20px;background:var(--accent-d);color:var(--on-accent);font-size:.72rem;font-weight:800;padding:5px 12px;border-radius:999px;letter-spacing:.06em}
 
 /* pilot form */
 .pilot{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:38px;margin:20px 0 60px}
@@ -140,7 +165,7 @@ section.block{padding:52px 0 10px}
 form{display:grid;gap:14px}
 label{font-weight:700;font-size:.88rem;display:grid;gap:6px}
 input[type=text],input[type=email],select,textarea{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card2);min-height:48px;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);outline-offset:1px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
 .form-ok{display:none;background:var(--primary-soft);border:1px solid var(--violet);border-radius:14px;padding:16px;font-weight:600}
 
 /* dashboard */
@@ -165,13 +190,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--violet);outline-
 @media(max-width:520px){.bar-row{grid-template-columns:86px 1fr 40px}}
 .bar-track{height:14px;background:var(--bg2);border-radius:999px;overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--primary));transition:width .8s ease}
-.bar-fill.teal{background:linear-gradient(90deg,#2DD4BF,var(--teal))}
+.bar-fill.teal{background:linear-gradient(90deg,#D9BE8C,var(--teal))}
 .risk-list{display:grid;gap:12px}
 .risk{display:flex;justify-content:space-between;gap:14px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;flex-wrap:wrap}
 .risk b{display:block}.risk span{color:var(--muted);font-size:.86rem}
 .pill{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 11px;border-radius:999px;white-space:nowrap}
-.pill.high{background:var(--accent-soft);color:var(--accent-d)}.pill.med{background:#FEF3C7;color:#92400E}.pill.low{background:#E0F5F1;color:#06705F}
-@media(prefers-color-scheme:dark){.pill.med{background:#3A2E12;color:#FCD34D}.pill.low{background:#123B36;color:#5EEAD4}}
+.pill.high{background:var(--accent-soft);color:var(--accent-d)}.pill.med{background:#F3EAD8;color:#7A5C28}.pill.low{background:#ECEAE3;color:#44423C}
+@media(prefers-color-scheme:dark){.pill.med{background:#2E2A20;color:#D9BE8C}.pill.low{background:#26241F;color:#C9C5BC}}
 .meter{height:16px;background:var(--bg2);border-radius:999px;overflow:hidden;margin:10px 0}
 .meter>div{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:999px}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.86rem;color:var(--muted)}
@@ -189,14 +214,14 @@ input[type=range]{width:100%;accent-color:var(--primary);height:36px}
 .roi-line b{font-size:1.12rem}
 .roi-line.hero-line{background:linear-gradient(120deg,var(--navy),var(--primary));color:#fff;border-color:var(--navy)}
 .roi-line.hero-line b{font-weight:800;letter-spacing:-.02em;font-size:1.5rem;font-weight:400}
-.roi-line span{color:var(--muted)} .roi-line.hero-line span{color:#C7CBDD}
+.roi-line span{color:var(--muted)} .roi-line.hero-line span{color:#D8D4CC}
 
 /* employee */
-.wallet{margin:30px 0 22px;background:linear-gradient(130deg,var(--navy) 0%,var(--navy2) 55%,#3B2E6E 100%);color:#fff;border:1px solid var(--navy2);border-radius:28px;padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;box-shadow:var(--shadow)}
+.wallet{margin:30px 0 22px;background:linear-gradient(130deg,var(--navy) 0%,var(--navy2) 55%,#2A251C 100%);color:#fff;border:1px solid var(--navy2);border-radius:28px;padding:30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;box-shadow:var(--shadow)}
 .wallet h2{color:#fff}
 @media(max-width:800px){.wallet{grid-template-columns:1fr}}
 .wallet h2{font-size:clamp(1.7rem,3.5vw,2.3rem);margin:8px 0}
-.wallet .eyebrow{color:#FF9A8A}
+.wallet .eyebrow{color:#D9BE8C}
 .wallet p{opacity:.85;margin:0;max-width:30rem}
 .wallet-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .wstat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
@@ -204,7 +229,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:36px}
 .wstat .l{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;opacity:.75;font-weight:700}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
 .chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 18px;font-weight:700;font-size:.88rem;color:var(--muted)}
-.chips button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
+.chips button[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
 .catalogue{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:1100px){.catalogue{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:820px){.catalogue{grid-template-columns:repeat(2,1fr)}}
@@ -218,7 +243,7 @@ input[type=range]{width:100%;accent-color:var(--primary);height:36px}
 .exp p{color:var(--muted);font-size:.88rem;margin:0 0 14px;flex:1}
 .exp .foot{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .exp .pts{font-weight:800}.exp .pts small{display:block;color:var(--muted);font-weight:600;font-size:.72rem}
-.book-btn{background:var(--primary);color:#fff;border:0;border-radius:10px;padding:10px 18px;font-weight:800;font-size:.88rem}
+.book-btn{background:var(--primary);color:var(--on-primary);border:0;border-radius:10px;padding:10px 18px;font-weight:800;font-size:.88rem}
 .book-btn:disabled{background:var(--bg2);color:var(--muted);cursor:not-allowed}
 .book-btn.booked{background:var(--teal)}
 .emp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0 60px}
@@ -240,8 +265,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 @media(max-width:800px){.modes{grid-template-columns:1fr}}
 .mode{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:16px}
 .mode .ic{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:1.5rem;background:var(--primary-soft)}
-.mode.credits .ic{background:#E0F5F1}
-@media(prefers-color-scheme:dark){.mode.credits .ic{background:#123B36}}
+.mode.credits .ic{background:#ECEAE3}
+@media(prefers-color-scheme:dark){.mode.credits .ic{background:#2E2A20}}
 .mode h3{font-size:1.15rem;margin-bottom:6px}
 .mode p{margin:0;color:var(--muted);font-size:.93rem}
 .mode .rule{margin-top:10px;font-size:.8rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--primary)}
@@ -261,13 +286,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 @media(max-width:1000px){.ballot{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.ballot{grid-template-columns:1fr}}
 .cand{background:var(--card2);border:2px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s;position:relative}
-.cand.mine{border-color:var(--primary);box-shadow:0 10px 28px rgba(91,91,214,.25)}
-.cand.winner{border-color:var(--amber);box-shadow:0 14px 34px rgba(245,158,11,.35)}
+.cand.mine{border-color:var(--primary);box-shadow:0 10px 28px rgba(17,17,17,.2)}
+.cand.winner{border-color:var(--amber);box-shadow:0 14px 34px rgba(200,169,106,.45)}
 .cand.dim{opacity:.55}
 .cand .imgwrap{position:relative}
 .cand img{height:138px;width:100%;object-fit:cover}
-.rank{position:absolute;top:10px;left:10px;background:rgba(20,27,52,.88);color:#fff;font-weight:800;font-size:.8rem;padding:5px 11px;border-radius:999px}
-.leading{position:absolute;top:10px;right:10px;background:var(--accent-d);color:#fff;font-weight:800;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
+.rank{position:absolute;top:10px;left:10px;background:rgba(17,17,17,.88);color:#fff;font-weight:800;font-size:.8rem;padding:5px 11px;border-radius:999px}
+.leading{position:absolute;top:10px;right:10px;background:var(--accent-d);color:var(--on-accent);font-weight:800;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;padding:6px 11px;border-radius:999px}
 .cand .body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
 .cand .cat{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--primary)}
 .cand h4{margin:5px 0 6px;font-size:1.08rem;line-height:1.2}
@@ -278,15 +303,15 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 .vote-meta span{color:var(--muted)}
 .vote-track{height:12px;background:var(--bg2);border-radius:999px;overflow:hidden;margin-bottom:14px}
 .vote-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--violet),var(--primary));transition:width .6s ease}
-.cand.winner .vote-fill{background:linear-gradient(90deg,var(--amber),#FBBF24)}
+.cand.winner .vote-fill{background:linear-gradient(90deg,var(--amber),#D9BE8C)}
 .cand.winner .leading{background:var(--amber);color:#451A03}
 .vote-btn{width:100%;border:2px solid var(--primary);background:transparent;color:var(--primary-d);border-radius:12px;padding:11px 16px;font-weight:800;font-size:.92rem;transition:.2s}
 .vote-btn:hover{background:var(--primary-soft)}
-.vote-btn.mine{background:var(--primary);color:#fff}
+.vote-btn.mine{background:var(--primary);color:var(--on-primary)}
 .vote-btn:disabled{border-color:var(--line);color:var(--muted);background:var(--bg2);cursor:not-allowed}
 .vote-btn.mine:disabled{background:var(--teal);border-color:var(--teal);color:#fff}
-.winner-banner{display:none;margin-top:20px;background:linear-gradient(120deg,#FEF3C7,#FFE9E6);border:2px solid var(--amber);border-radius:18px;padding:20px 22px;color:#7C2D12}
-@media(prefers-color-scheme:dark){.winner-banner{background:linear-gradient(120deg,#3A2E12,#3D2422);color:#FDE68A}}
+.winner-banner{display:none;margin-top:20px;background:linear-gradient(120deg,#F7F0DF,#F3EAD8);border:2px solid var(--amber);border-radius:18px;padding:20px 22px;color:#5C4517}
+@media(prefers-color-scheme:dark){.winner-banner{background:linear-gradient(120deg,#2E2A20,#26231C);color:#E8D9B8}}
 .winner-banner.show{display:block}
 .winner-banner h4{margin:0 0 6px;font-size:1.3rem}
 .winner-banner p{margin:0;font-size:.94rem}
@@ -299,17 +324,17 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 .opt .row{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
 .opt .meta{font-size:.83rem;color:var(--muted);font-weight:700;white-space:nowrap}
 .opt.mine{border-color:var(--primary)}
-.opt.mine .fill{background:#DCDCFA}
-@media(prefers-color-scheme:dark){.opt.mine .fill{background:#2E2E63}}
+.opt.mine .fill{background:#E9DFC8}
+@media(prefers-color-scheme:dark){.opt.mine .fill{background:#3A3325}}
 .opt .lead-dot{color:var(--accent-d);font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
 .proposal{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;flex-wrap:wrap}
 .proposal b{display:block}.proposal span{color:var(--muted);font-size:.83rem}
 .upvote{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-weight:800;font-size:.88rem;white-space:nowrap}
-.upvote[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:#fff}
-.surprise{background:linear-gradient(130deg,var(--primary),#7C4DDB);color:#fff;border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;justify-content:center}
+.upvote[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.surprise{background:linear-gradient(130deg,#111111,#2A251C);border:1px solid #2A251C;color:#fff;border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;justify-content:center}
 .surprise h3{font-size:1.45rem;margin-bottom:8px;color:#fff}
 .surprise p{margin:0 0 16px;opacity:.92;font-size:.95rem}
-.surprise .btn{align-self:flex-start;background:#fff;color:var(--primary-d)}
+.surprise .btn{align-self:flex-start;background:#fff;color:#111111}
 .past{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 @media(max-width:850px){.past{grid-template-columns:1fr}}
 .past-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
@@ -324,13 +349,43 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 
 <header>
   <div class="wrap nav">
-    <div class="logo"><span class="logo-mark">S</span><span>Soul<em>Desk</em></span></div>
+    <div class="logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path class="s-path" d="M32 15c-2.2-3.2-6-4.8-9.8-4.8C16.9 10.2 13 13.2 13 17.6c0 8.6 20 5.4 20 12.6 0 4.6-4.4 7.6-10.2 7.6-4.4 0-8.4-1.9-10.4-5.2" stroke-width="4.4" stroke-linecap="round"/><circle class="s-dot" cx="36.5" cy="10.5" r="3.4"/><path class="s-desk" d="M11 41.5h26" stroke-width="3" stroke-linecap="round"/></svg></span><span>Soul<em>Desk</em></span></div>
     <span class="demo-badge">MVP Demo · Sample data</span>
     <nav class="tabs" role="tablist" aria-label="Demo views">
       <button role="tab" aria-selected="true" data-view="landing">Overview</button>
       <button role="tab" aria-selected="false" data-view="hr">HR Dashboard</button>
       <button role="tab" aria-selected="false" data-view="employee">Employee</button>
     </nav>
+  </div>
+  <div class="secnav">
+    <div class="wrap secnav-inner">
+      <span class="secnav-label">Jump to</span>
+      <div class="secnav-scroll" id="secnav-scroll">
+        <nav class="secnav-group active" data-for="landing" aria-label="Overview sections">
+          <button class="sec-chip active" data-target="ov-why">Why SoulDesk</button>
+          <button class="sec-chip" data-target="ov-how">How it works</button>
+          <button class="sec-chip" data-target="ov-pricing">Pricing</button>
+          <button class="sec-chip" data-target="pilot">Book a pilot</button>
+        </nav>
+        <nav class="secnav-group" data-for="hr" aria-label="HR dashboard sections">
+          <button class="sec-chip active" data-target="hr-overview">Overview</button>
+          <button class="sec-chip" data-target="hr-participation">Participation</button>
+          <button class="sec-chip" data-target="hr-budget">Budget &amp; teams</button>
+          <button class="sec-chip" data-target="hr-voting">Voting turnout</button>
+          <button class="sec-chip" data-target="hr-roi">ROI calculator</button>
+        </nav>
+        <nav class="secnav-group" data-for="employee" aria-label="Employee sections">
+          <button class="sec-chip active" data-target="emp-home">My wallet</button>
+          <button class="sec-chip" data-target="emp-vote">🗳️ Vote together</button>
+          <button class="sec-chip" data-target="emp-propose">Propose</button>
+          <button class="sec-chip" data-target="emp-ballots">More ballots</button>
+          <button class="sec-chip" data-target="emp-past">Past winners</button>
+          <button class="sec-chip" data-target="emp-credits">Your credits</button>
+          <button class="sec-chip" data-target="emp-moments">My moments</button>
+          <button class="sec-chip" data-target="emp-kudos">Kudos</button>
+        </nav>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -363,7 +418,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     </div>
     <p class="footnote">¹ Aon Annual Salary Increase and Turnover Survey 2025–26 (India attrition 17.1% in 2025, 1,060+ companies). ² Gallup State of the Global Workplace 2025 (2024 data): 21% engaged globally; South Asia 26%. ³ Gallup replacement-cost estimate, 0.5–2× annual salary (US-derived; used here as a planning range for India). *Demo figures, not customer results.</p>
 
-    <section class="block">
+    <section class="block" id="ov-why">
       <div class="sec-head">
         <div class="eyebrow">Why people stay</div>
         <h2 class="serif">Belonging is a benefit. We make it bookable.</h2>
@@ -389,7 +444,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       </div>
     </section>
 
-    <section class="block">
+    <section class="block" id="ov-how">
       <div class="sec-head">
         <div class="eyebrow">How it works</div>
         <h2 class="serif">You set the budget. We create the moments.</h2>
@@ -401,7 +456,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       </div>
     </section>
 
-    <section class="block">
+    <section class="block" id="ov-pricing">
       <div class="sec-head">
         <div class="eyebrow">Pricing hypothesis</div>
         <h2 class="serif">Priced per employee. Pays for itself in prevented exits.</h2>
@@ -459,7 +514,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 <!-- ============ HR DASHBOARD ============ -->
 <div class="view" id="view-hr">
   <div class="wrap">
-    <div class="dash-head">
+    <div class="dash-head" id="hr-overview">
       <div>
         <div class="eyebrow">HR Admin · Demo company “Northwind Tech”</div>
         <h2 class="serif">Good morning, People team.</h2>
@@ -475,7 +530,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div class="kpi"><div class="label">Participation</div><div class="val">84%</div><div class="delta warn">430 of 512 booked something</div></div>
     </div>
 
-    <div class="grid2">
+    <div class="grid2" id="hr-participation">
       <div class="panel">
         <h3>Participation by department</h3>
         <p class="sub">Share of employees who booked at least one experience this quarter.</p>
@@ -485,19 +540,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         <h3>Belonging trend</h3>
         <p class="sub">Company belonging score, last 6 quarters (sample).</p>
         <svg viewBox="0 0 320 170" width="100%" role="img" aria-label="Line chart: belonging score rising from 61 to 78 over six quarters">
-          <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B8BF5" stop-opacity=".55"/><stop offset="1" stop-color="#8B8BF5" stop-opacity="0"/></linearGradient></defs>
+          <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C8A96A" stop-opacity=".45"/><stop offset="1" stop-color="#C8A96A" stop-opacity="0"/></linearGradient></defs>
           <path d="M20,128 L72,116 L124,104 L176,86 L228,66 L292,44 L292,150 L20,150 Z" fill="url(#fill)"/>
-          <path d="M20,128 L72,116 L124,104 L176,86 L228,66 L292,44" fill="none" stroke="#5B5BD6" stroke-width="3" stroke-linecap="round"/>
-          <g fill="#5B5BD6"><circle cx="20" cy="128" r="4"/><circle cx="72" cy="116" r="4"/><circle cx="124" cy="104" r="4"/><circle cx="176" cy="86" r="4"/><circle cx="228" cy="66" r="4"/><circle cx="292" cy="44" r="5"/></g>
+          <path d="M20,128 L72,116 L124,104 L176,86 L228,66 L292,44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <g fill="currentColor"><circle cx="20" cy="128" r="4"/><circle cx="72" cy="116" r="4"/><circle cx="124" cy="104" r="4"/><circle cx="176" cy="86" r="4"/><circle cx="228" cy="66" r="4"/><circle cx="292" cy="44" r="5" fill="#A8854A"/></g>
           <g font-size="11" fill="currentColor" opacity=".65"><text x="12" y="166">Q3</text><text x="64" y="166">Q4</text><text x="116" y="166">Q1</text><text x="168" y="166">Q2</text><text x="220" y="166">Q3</text><text x="284" y="166">Now</text></g>
-          <text x="258" y="34" font-size="15" font-weight="800" fill="#5B5BD6">78</text>
+          <text x="258" y="34" font-size="15" font-weight="800" fill="#A8854A">78</text>
           <text x="14" y="116" font-size="12" fill="currentColor" opacity=".65">61</text>
         </svg>
         <p class="small muted" style="margin:8px 0 0">Inflection follows the first international team outing + family day quarter.</p>
       </div>
     </div>
 
-    <div class="grid2b">
+    <div class="grid2b" id="hr-budget">
       <div class="panel">
         <h3>Experience budget</h3>
         <p class="sub">FY budget utilisation across the company.</p>
@@ -507,9 +562,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         </div>
         <div class="meter"><div style="width:67%"></div></div>
         <div class="legend">
-          <span><i style="background:#5B5BD6"></i>Experiences ₹28.6L</span>
-          <span><i style="background:#F59E0B"></i>Wellbeing ₹8.1L</span>
-          <span><i style="background:#0E9F8A"></i>Family &amp; gifts ₹4.5L</span>
+          <span><i style="background:#111111"></i>Experiences ₹28.6L</span>
+          <span><i style="background:#C8A96A"></i>Wellbeing ₹8.1L</span>
+          <span><i style="background:#9A958A"></i>Family &amp; gifts ₹4.5L</span>
         </div>
         <p class="small muted" style="margin:16px 0 0">₹20.2L unspent with one quarter left — SoulDesk suggests a Diwali family festival + two team offsites to use it before expiry.</p>
       </div>
@@ -526,7 +581,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       </div>
     </div>
 
-    <div class="panel" style="margin-bottom:16px">
+    <div class="panel" style="margin-bottom:16px" id="hr-voting">
       <h3>Employee voting participation</h3>
       <p class="sub">Shared events are decided by employee majority vote — HR sees turnout and the winner, then SoulDesk's ops desk books it for everyone. No more guessing what people want.</p>
       <div class="bars">
@@ -538,7 +593,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <p class="small muted" style="margin:14px 0 0">384 of 512 employees have voted in the January Fun Friday ballot (sample). Teams with low turnout get a gentle nudge — participation itself is a belonging signal.</p>
     </div>
 
-    <div class="panel" style="margin-bottom:60px">
+    <div class="panel" style="margin-bottom:60px" id="hr-roi">
       <h3 class="serif" style="font-size:1.6rem">ROI calculator</h3>
       <p class="sub">What does attrition cost you today — and how few exits must SoulDesk prevent to pay for itself? Drag the sliders.</p>
       <div class="roi">
@@ -574,7 +629,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 <!-- ============ EMPLOYEE ============ -->
 <div class="view" id="view-employee">
   <div class="wrap">
-    <div class="wallet">
+    <div class="wallet" id="emp-home">
       <div>
         <div class="eyebrow">Employee view · Demo · Sample data</div>
         <h2 class="serif">Namaste, Ananya 👋</h2>
@@ -607,7 +662,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       </div>
     </div>
 
-    <section class="block" style="padding-top:34px">
+    <section class="block" style="padding-top:34px" id="emp-vote">
       <div class="sec-head" style="margin-bottom:18px">
         <div class="eyebrow">Vote together · Company-wide</div>
         <h2 class="serif">Fun Friday: you pick, majority decides.</h2>
@@ -641,7 +696,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       </div>
     </section>
 
-    <div class="grid2" style="margin-top:16px">
+    <div class="grid2" style="margin-top:16px" id="emp-propose">
       <div class="panel">
         <h3>💡 Propose the next event</h3>
         <p class="sub">Got a better idea than this month's list? Propose it — colleagues upvote, and the top proposal joins next month's ballot automatically.</p>
@@ -654,14 +709,14 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
         </form>
       </div>
       <div class="surprise">
-        <div class="eyebrow" style="color:#FFD9D3">Surprise Drop</div>
+        <div class="eyebrow" style="color:#D9BE8C">Surprise Drop</div>
         <h3 class="serif">Something drops on the first Monday…</h3>
         <p>Once a month, SoulDesk drops a limited-seat surprise — a celebrity chef lunch, front-row passes, a mystery day off for one team. Employees on a vote streak get 1-hour early access. Your 6-ballot streak qualifies you. 🔥</p>
         <button class="btn" id="surprise-btn">Notify me first (demo)</button>
       </div>
     </div>
 
-    <section class="block" style="padding-top:34px">
+    <section class="block" style="padding-top:34px" id="emp-ballots">
       <div class="sec-head" style="margin-bottom:18px">
         <div class="eyebrow">Same democracy, everywhere</div>
         <h2 class="serif">Every shared decision gets a vote.</h2>
@@ -670,7 +725,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div class="mini-ballots" id="mini-ballots"></div>
     </section>
 
-    <section class="block" style="padding-top:34px">
+    <section class="block" style="padding-top:34px" id="emp-past">
       <div class="sec-head" style="margin-bottom:18px">
         <div class="eyebrow">Past winners</div>
         <h2 class="serif">You chose it. We made it happen.</h2>
@@ -698,7 +753,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       </div>
     </section>
 
-    <section class="block" style="padding-top:34px">
+    <section class="block" style="padding-top:34px" id="emp-credits">
       <div class="sec-head" style="margin-bottom:18px">
         <div class="eyebrow">Your credits · Personal</div>
         <h2 class="serif">Just for you — redeem anytime.</h2>
@@ -707,13 +762,13 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
       <div class="catalogue" id="catalogue"></div>
     </section>
 
-    <div class="emp-grid">
+    <div class="emp-grid" id="emp-moments">
       <div class="panel">
         <h3>My moments</h3>
         <p class="sub">Finalised group events you're part of, plus your personal redemptions. Cancelling a personal redemption refunds your credits (demo).</p>
         <div id="bookings"></div>
       </div>
-      <div class="panel">
+      <div class="panel" id="emp-kudos">
         <h3>Recognition wall</h3>
         <p class="sub">Belonging is built in public. Send a kudos — it costs nothing.</p>
         <div id="kudos-feed"></div>
@@ -731,7 +786,8 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 
 <footer>
   <div class="wrap">
-    <strong style="color:var(--ink)">SoulDesk</strong> — employee belonging &amp; retention platform · MVP demo with sample data · No real bookings, payments or sign-ups happen here.<br>
+    <div class="foot-logo"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path class="s-path" d="M32 15c-2.2-3.2-6-4.8-9.8-4.8C16.9 10.2 13 13.2 13 17.6c0 8.6 20 5.4 20 12.6 0 4.6-4.4 7.6-10.2 7.6-4.4 0-8.4-1.9-10.4-5.2" stroke-width="4.4" stroke-linecap="round"/><circle class="s-dot" cx="36.5" cy="10.5" r="3.4"/><path class="s-desk" d="M11 41.5h26" stroke-width="3" stroke-linecap="round"/></svg></span><span>Soul<em>Desk</em></span></div>
+    Employee belonging &amp; retention platform · MVP demo with sample data · No real bookings, payments or sign-ups happen here.<br>
     Sources: Aon Salary Increase &amp; Turnover Survey 2025–26 · Gallup State of the Global Workplace 2025 · Gallup replacement-cost research. Pricing shown is a hypothesis being validated with pilot customers.
   </div>
 </footer>
@@ -749,11 +805,51 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 
   /* view switching */
   var tabs=document.querySelectorAll('.tabs button');
+  var currentView='landing';
   function go(view){
+    currentView=view;
     tabs.forEach(function(t){t.setAttribute('aria-selected', t.dataset.view===view?'true':'false')});
     document.querySelectorAll('.view').forEach(function(v){v.classList.toggle('active', v.id==='view-'+view)});
+    document.querySelectorAll('.secnav-group').forEach(function(g){
+      var on=g.dataset.for===view;
+      g.classList.toggle('active',on);
+      if(on)g.querySelectorAll('.sec-chip').forEach(function(c,i){c.classList.toggle('active',i===0)});
+    });
+    document.getElementById('secnav-scroll').scrollLeft=0;
     window.scrollTo({top:0,behavior:'smooth'});
   }
+
+  /* section jump-nav: tap chip -> smooth-scroll; scrollspy highlights current section */
+  var secChips=document.querySelectorAll('.sec-chip');
+  function setActiveChip(chip){
+    chip.parentNode.querySelectorAll('.sec-chip').forEach(function(c){c.classList.toggle('active',c===chip)});
+    var scroller=document.getElementById('secnav-scroll');
+    scroller.scrollTo({left:chip.offsetLeft-scroller.clientWidth/2+chip.clientWidth/2,behavior:'smooth'});
+  }
+  secChips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var target=document.getElementById(chip.dataset.target);
+      if(!target)return;
+      setActiveChip(chip);
+      target.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  var spyTicking=false;
+  window.addEventListener('scroll',function(){
+    if(spyTicking)return; spyTicking=true;
+    requestAnimationFrame(function(){
+      spyTicking=false;
+      var group=document.querySelector('.secnav-group[data-for="'+currentView+'"]');
+      if(!group)return;
+      var offset=document.querySelector('header').offsetHeight+40;
+      var current=null;
+      group.querySelectorAll('.sec-chip').forEach(function(chip){
+        var target=document.getElementById(chip.dataset.target);
+        if(target&&target.getBoundingClientRect().top<=offset)current=chip;
+      });
+      if(current&&!current.classList.contains('active'))setActiveChip(current);
+    });
+  },{passive:true});
   tabs.forEach(function(t){t.addEventListener('click',function(){go(t.dataset.view)})});
   document.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click',function(){go(b.dataset.goto)});
@@ -1099,9 +1195,9 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
 
   /* kudos */
   var kudos=[
-    {name:'Rohan M.',color:'#0E9F8A',text:'<b>Rohan</b> shipped the release at 2am so the team could enjoy the offsite. Legend.',when:'2h ago · 14 reactions'},
-    {name:'Sneha P.',color:'#D97706',text:'<b>Sneha</b> organised the family-day photo wall — my parents framed theirs!',when:'Yesterday · 31 reactions'},
-    {name:'Arjun K.',color:'#5B5BD6',text:'<b>Arjun</b> noticed I was quiet in standup and just checked in. That matters.',when:'Yesterday · 22 reactions'}
+    {name:'Rohan M.',color:'#A8854A',text:'<b>Rohan</b> shipped the release at 2am so the team could enjoy the offsite. Legend.',when:'2h ago · 14 reactions'},
+    {name:'Sneha P.',color:'#8C6F36',text:'<b>Sneha</b> organised the family-day photo wall — my parents framed theirs!',when:'Yesterday · 31 reactions'},
+    {name:'Arjun K.',color:'#111111',text:'<b>Arjun</b> noticed I was quiet in standup and just checked in. That matters.',when:'Yesterday · 22 reactions'}
   ];
   function renderKudos(){
     document.getElementById('kudos-feed').innerHTML=kudos.map(function(k){
@@ -1115,7 +1211,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);f
     var input=document.getElementById('kudos-input'), val=input.value.trim();
     if(!val){showToast('Write a line of appreciation first.');return;}
     var safe=val.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-    kudos.unshift({name:'Ananya (you)',color:'#141B34',text:safe,when:'Just now · demo'});
+    kudos.unshift({name:'Ananya (you)',color:'#111111',text:safe,when:'Just now · demo'});
     renderKudos(); input.value='';
     var c=document.getElementById('kudos-count'); c.textContent=+c.textContent+1;
     showToast('Kudos sent (demo) — belonging +1.');
