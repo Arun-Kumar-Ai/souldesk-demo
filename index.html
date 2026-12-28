@@ -617,6 +617,84 @@ body.gate-locked .secnav{display:none}
 .privacy-col ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.92rem;color:var(--muted)}
 .privacy-col.sees li::before{content:"✓ ";color:var(--good);font-weight:800}
 .privacy-col.never li::before{content:"✕ ";color:var(--bad);font-weight:800}
+
+/* ===== Sola — SoulDesk chat agent ===== */
+footer{padding-bottom:118px}
+.sola-avatar{width:44px;height:44px;flex:none;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;position:relative;box-shadow:0 4px 14px rgba(0,0,0,.22)}
+.sola-avatar svg{width:30px;height:30px;display:block}
+.sola-avatar .s-path{stroke:currentColor}.sola-avatar .s-dot{fill:var(--accent)}.sola-avatar .s-desk{stroke:var(--accent)}
+.sola-avatar::after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#57B06A;border:2px solid #111}
+.sola-launcher{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:115;display:flex;align-items:center;gap:11px;border:1px solid rgba(200,169,106,.6);background:linear-gradient(130deg,#161616,#2A251C);color:#fff;border-radius:999px;padding:8px 20px 8px 8px;box-shadow:0 16px 38px rgba(17,17,17,.35);min-height:60px;text-align:left;transition:transform .2s,box-shadow .2s}
+.sola-launcher:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(17,17,17,.4)}
+.sola-launcher:focus-visible,.sola-panel button:focus-visible,.sola-teaser button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sola-launcher .lt b{display:block;font-size:1rem;line-height:1.15;letter-spacing:-.01em}
+.sola-launcher .lt span{display:block;font-size:.8rem;color:#CFC9BB;line-height:1.25}
+.sola-badge{position:absolute;top:-5px;right:-3px;min-width:21px;height:21px;padding:0 6px;border-radius:999px;background:var(--accent-d);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center;border:2px solid var(--bg)}
+.sola-teaser{position:fixed;right:22px;bottom:calc(94px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:114;width:min(308px,calc(100vw - 28px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px 18px 6px 18px;box-shadow:var(--shadow);padding:15px 40px 15px 17px;animation:sola-pop .35s ease}
+.sola-teaser p{margin:0;font-size:.92rem;line-height:1.45}
+.sola-teaser p b{color:var(--heading)}
+.sola-teaser .sola-teaser-cta{margin-top:9px;border:0;background:transparent;color:var(--accent-d);font-weight:800;font-size:.88rem;padding:4px 0;min-height:32px}
+.sola-teaser-close{position:absolute;top:6px;right:6px;width:34px;height:34px;min-height:34px;border:0;border-radius:50%;background:transparent;color:var(--muted);font-size:1rem;line-height:1}
+.sola-teaser-close:hover{background:var(--bg2);color:var(--ink)}
+@keyframes sola-pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.sola-panel{position:fixed;right:22px;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:120;width:min(410px,calc(100vw - 28px));height:min(656px,calc(100dvh - 108px));display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:24px;box-shadow:0 28px 70px rgba(17,17,17,.38);overflow:hidden;animation:sola-pop .3s ease}
+.sola-panel[hidden],.sola-teaser[hidden],.sola-launcher[hidden]{display:none!important}
+.sola-head{display:flex;align-items:center;gap:12px;padding:15px 16px;background:linear-gradient(125deg,#111 0%,#1F1F1F 58%,#2A251C 100%);color:#fff;flex:none}
+.sola-head .sola-avatar{width:46px;height:46px}
+.sola-head-text{flex:1;min-width:0}
+.sola-head-text b{display:block;font-size:1.12rem;line-height:1.15;letter-spacing:-.01em}
+.sola-head-text b em{font-style:normal;color:var(--accent)}
+.sola-head-text span{display:block;font-size:.79rem;color:#CFC9BB;line-height:1.35;margin-top:2px}
+.sola-head-btn{flex:none;width:40px;height:40px;min-height:40px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:#fff;border-radius:50%;display:grid;place-items:center;font-size:1rem;line-height:1}
+.sola-head-btn:hover{background:rgba(255,255,255,.16)}
+.sola-head-btn svg{width:17px;height:17px}
+.sola-msgs{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 16px 10px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.sola-row{display:flex;gap:9px;align-items:flex-end;max-width:100%}
+.sola-row.me{justify-content:flex-end}
+.sola-mini{width:30px;height:30px;flex:none;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center}
+.sola-mini svg{width:21px;height:21px;display:block}
+.sola-mini .s-path{stroke:currentColor}.sola-mini .s-dot{fill:var(--accent)}.sola-mini .s-desk{stroke:var(--accent)}
+@media(prefers-color-scheme:dark){.sola-mini{background:#fff;color:#111}}
+.sola-bubble{max-width:82%;padding:12px 15px;border-radius:18px 18px 18px 6px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:.93rem;line-height:1.52;box-shadow:var(--shadow-sm);overflow-wrap:break-word}
+.sola-row.me .sola-bubble{border-radius:18px 18px 6px 18px;background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.sola-bubble p{margin:0}
+.sola-bubble p+p{margin-top:8px}
+.sola-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sola-actions button{border:1.5px solid var(--accent-d);background:transparent;color:var(--accent-d);border-radius:999px;padding:8px 14px;font-weight:800;font-size:.83rem;min-height:38px}
+.sola-actions button:hover{background:var(--accent-soft)}
+.sola-actions button.solid{background:var(--accent-d);color:var(--on-accent)}
+.sola-actions button.solid:hover{background:#63491F}
+.sola-typing{display:inline-flex;gap:5px;align-items:center;padding:14px 16px}
+.sola-typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:sola-blink 1.1s infinite}
+.sola-typing i:nth-child(2){animation-delay:.18s}.sola-typing i:nth-child(3){animation-delay:.36s}
+@keyframes sola-blink{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.sola-chips{flex:none;display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 4px}
+.sola-chips:empty{display:none}
+.sola-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.86rem;min-height:40px;transition:border-color .2s,background .2s}
+.sola-chips button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.sola-composer{flex:none;display:flex;gap:9px;align-items:center;padding:12px 14px;border-top:1px solid var(--line);background:var(--card)}
+.sola-composer input{flex:1;min-width:0;padding:12px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card2);min-height:48px;font-size:1rem;color:var(--ink)}
+.sola-composer input::placeholder{color:var(--muted)}
+.sola-composer input:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.sola-send{flex:none;width:48px;height:48px;min-height:48px;border:0;border-radius:50%;background:var(--accent-d);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(122,92,40,.35)}
+.sola-send:hover{background:#63491F}
+.sola-send svg{width:20px;height:20px}
+.sola-foot{flex:none;text-align:center;font-size:.72rem;color:var(--muted);padding:0 16px 10px;background:var(--card)}
+@media(max-width:640px){
+  .sola-launcher{right:14px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));padding:7px 16px 7px 7px;min-height:56px}
+  .sola-launcher .lt span{display:none}
+  .sola-launcher .lt b{font-size:.95rem}
+  .sola-avatar{width:42px;height:42px}
+  .sola-teaser{right:14px;left:14px;width:auto;bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .sola-panel{left:10px;right:10px;width:auto;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:min(84dvh,680px);max-height:calc(100dvh - 20px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-radius:22px}
+  .sola-head{padding:13px 14px}
+  .sola-msgs{padding:15px 13px 8px}
+  .sola-bubble{max-width:86%;font-size:.92rem}
+  .sola-chips{padding:7px 13px 3px}
+  .sola-chips button{font-size:.84rem;padding:8px 13px}
+  .sola-composer{padding:10px 12px}
+  .sola-composer input{font-size:16px}
+}
 </style>
 </head>
 <body>
@@ -760,7 +838,7 @@ body.gate-locked .secnav{display:none}
         <div class="price">
           <div class="plan">Signature</div>
           <div class="amt">₹400<small> /employee/month</small></div>
-          <ul><li>Everything in Thrive</li><li>International team experiences</li><li>Dedicated experience manager</li><li>Custom belonging analytics &amp; API</li><li>Slack / Teams concierge agent</li></ul>
+          <ul><li>Everything in Thrive</li><li>International team experiences</li><li>Dedicated experience manager</li><li>Custom belonging analytics &amp; API</li><li>Sola, your concierge agent in Slack / Teams</li></ul>
           <a class="btn btn-ghost" href="#pilot">Talk to us</a>
         </div>
       </div>
@@ -1573,6 +1651,45 @@ body.gate-locked .secnav{display:none}
     Sources: Aon Salary Increase &amp; Turnover Survey 2025–26 · Gallup State of the Global Workplace 2025 · Gallup replacement-cost research. Pricing shown is a hypothesis being validated with pilot customers.
   </div>
 </footer>
+
+<!-- ============ SOLA CHAT AGENT ============ -->
+<div class="sola-teaser" id="sola-teaser" hidden>
+  <button class="sola-teaser-close" id="sola-teaser-close" aria-label="Dismiss Sola's greeting">✕</button>
+  <p>Hi, I'm <b>Sola</b> — SoulDesk's belonging buddy. Want the 60-second tour, or help with attrition, voting or credits?</p>
+  <button class="sola-teaser-cta" id="sola-teaser-cta">Chat with Sola →</button>
+</div>
+
+<button class="sola-launcher" id="sola-launcher" aria-expanded="false" aria-controls="sola-panel" aria-label="Open chat with Sola, the SoulDesk agent">
+  <span class="sola-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path class="s-path" d="M32 15c-2.2-3.2-6-4.8-9.8-4.8C16.9 10.2 13 13.2 13 17.6c0 8.6 20 5.4 20 12.6 0 4.6-4.4 7.6-10.2 7.6-4.4 0-8.4-1.9-10.4-5.2" stroke-width="4.4" stroke-linecap="round"/><circle class="s-dot" cx="36.5" cy="10.5" r="3.4"/><path class="s-desk" d="M11 41.5h26" stroke-width="3" stroke-linecap="round"/></svg></span>
+  <span class="lt"><b>Ask Sola</b><span>SoulDesk belonging buddy</span></span>
+  <span class="sola-badge" id="sola-badge" aria-hidden="true">1</span>
+</button>
+
+<section class="sola-panel" id="sola-panel" role="dialog" aria-label="Chat with Sola, the SoulDesk agent" hidden>
+  <div class="sola-head">
+    <span class="sola-avatar" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path class="s-path" d="M32 15c-2.2-3.2-6-4.8-9.8-4.8C16.9 10.2 13 13.2 13 17.6c0 8.6 20 5.4 20 12.6 0 4.6-4.4 7.6-10.2 7.6-4.4 0-8.4-1.9-10.4-5.2" stroke-width="4.4" stroke-linecap="round"/><circle class="s-dot" cx="36.5" cy="10.5" r="3.4"/><path class="s-desk" d="M11 41.5h26" stroke-width="3" stroke-linecap="round"/></svg></span>
+    <div class="sola-head-text">
+      <b>Sola<em>.</em></b>
+      <span>SoulDesk belonging buddy · Online · Guided demo chat</span>
+    </div>
+    <button class="sola-head-btn" id="sola-restart" aria-label="Restart conversation with Sola" title="Restart conversation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    </button>
+    <button class="sola-head-btn" id="sola-close" aria-label="Close chat with Sola" title="Close chat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sola-msgs" id="sola-msgs" role="log" aria-live="polite" aria-label="Conversation with Sola"></div>
+  <div class="sola-chips" id="sola-chips" aria-label="Suggested replies"></div>
+  <form class="sola-composer" id="sola-form">
+    <label for="sola-input" class="small" style="position:absolute;left:-9999px">Message Sola</label>
+    <input type="text" id="sola-input" placeholder="Ask Sola anything…" autocomplete="off" maxlength="240">
+    <button class="sola-send" type="submit" aria-label="Send message to Sola">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
+    </button>
+  </form>
+  <div class="sola-foot">Demo conversation with sample data — Sola doesn't store your messages.</div>
+</section>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2601,6 +2718,359 @@ body.gate-locked .secnav{display:none}
     showToast('Board summary downloaded (demo, sample data).');
   });
 
+  /* ===== Sola — guided chat agent (demo convo flow; RAG-ready later) ===== */
+  var solaPanel=document.getElementById('sola-panel'),
+      solaLauncher=document.getElementById('sola-launcher'),
+      solaTeaser=document.getElementById('sola-teaser'),
+      solaBadge=document.getElementById('sola-badge'),
+      solaMsgs=document.getElementById('sola-msgs'),
+      solaChips=document.getElementById('sola-chips'),
+      solaInput=document.getElementById('sola-input');
+  var solaStarted=false, solaIsOpen=false, solaRole=null;
+  var solaMini='<span class="sola-mini" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none">'+
+    '<path class="s-path" d="M32 15c-2.2-3.2-6-4.8-9.8-4.8C16.9 10.2 13 13.2 13 17.6c0 8.6 20 5.4 20 12.6 0 4.6-4.4 7.6-10.2 7.6-4.4 0-8.4-1.9-10.4-5.2" stroke-width="4.4" stroke-linecap="round"/>'+
+    '<circle class="s-dot" cx="36.5" cy="10.5" r="3.4"/><path class="s-desk" d="M11 41.5h26" stroke-width="3" stroke-linecap="round"/></svg></span>';
+
+  function solaScroll(){ solaMsgs.scrollTop=solaMsgs.scrollHeight; }
+  function solaFormat(text){
+    return esc(text).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .split('\n\n').map(function(p){return '<p>'+p.replace(/\n/g,'<br>')+'</p>'}).join('');
+  }
+  function solaAdd(text,who,actions){
+    var row=document.createElement('div');
+    row.className='sola-row'+(who==='me'?' me':'');
+    var acts='';
+    if(actions&&actions.length){
+      acts='<div class="sola-actions">'+actions.map(function(a){
+        return '<button type="button" data-sola-act="'+a[1]+'"'+(a[2]?' class="solid"':'')+'>'+esc(a[0])+'</button>';
+      }).join('')+'</div>';
+    }
+    row.innerHTML=(who==='me'?'':solaMini)+'<div class="sola-bubble">'+solaFormat(text)+acts+'</div>';
+    solaMsgs.appendChild(row);
+    row.querySelectorAll('[data-sola-act]').forEach(function(b){
+      b.addEventListener('click',function(){solaNavigate(b.dataset.solaAct)});
+    });
+    solaScroll();
+    return row;
+  }
+  function solaRenderChips(chips){
+    solaChips.innerHTML='';
+    (chips||[]).forEach(function(c){
+      var b=document.createElement('button');
+      b.type='button'; b.textContent=c[0];
+      b.addEventListener('click',function(){
+        solaUserSay(c[0]);
+        solaHandleValue(c[1],c[0]);
+      });
+      solaChips.appendChild(b);
+    });
+    solaScroll();
+  }
+  function solaBotSay(text,chips,actions,cb){
+    var row=document.createElement('div');
+    row.className='sola-row';
+    row.innerHTML=solaMini+'<div class="sola-bubble sola-typing" aria-label="Sola is typing"><i></i><i></i><i></i></div>';
+    solaMsgs.appendChild(row);
+    solaScroll();
+    var delay=Math.min(1150,Math.max(520,text.length*4));
+    setTimeout(function(){
+      row.remove();
+      solaAdd(text,'sola',actions);
+      solaRenderChips(chips);
+      if(cb)cb();
+    },delay);
+  }
+  function solaUserSay(text){
+    solaChips.innerHTML='';
+    solaAdd(text,'me');
+  }
+  function solaFollowChips(){
+    if(solaRole==='hr')return [['Attrition is hurting us','intent:attrition'],['Show me the ROI','intent:roi'],['Book a pilot','intent:pilot'],['Main menu','intent:menu']];
+    if(solaRole==='employee')return [['Vote for Fun Friday','intent:vote'],['My credits','intent:credits'],['Family days','intent:family'],['Bank benefits','intent:bank'],['Main menu','intent:menu']];
+    return [['What is SoulDesk?','intent:what'],['Pricing','intent:pricing'],['How it works','intent:how'],['Book a pilot','intent:pilot'],['Main menu','intent:menu']];
+  }
+  function solaStart(){
+    solaStarted=true; solaRole=null;
+    solaMsgs.innerHTML=''; solaChips.innerHTML='';
+    solaBotSay("Hi, I'm **Sola** — SoulDesk's belonging buddy.\n\nI can show HR leaders how to turn attrition into retention, help employees vote and spend their credits, or give you the 60-second tour. Who am I chatting with?",
+      [['I lead HR / People','role:hr'],["I'm an employee",'role:employee'],['Just exploring','role:explore']]);
+  }
+  function solaOpen(){
+    solaIsOpen=true;
+    solaTeaser.hidden=true;
+    solaBadge.style.display='none';
+    solaLauncher.hidden=true;
+    solaLauncher.setAttribute('aria-expanded','true');
+    solaPanel.hidden=false;
+    if(!solaStarted)solaStart(); else solaScroll();
+    if(window.innerWidth>640)setTimeout(function(){solaInput.focus()},80);
+  }
+  function solaClose(returnFocus){
+    solaIsOpen=false;
+    solaPanel.hidden=true;
+    solaLauncher.hidden=false;
+    solaLauncher.setAttribute('aria-expanded','false');
+    if(returnFocus)solaLauncher.focus();
+  }
+  function solaNavigate(act){
+    var map={
+      overview:['landing',null], how:['landing','ov-how'], pricing:['landing','ov-pricing'],
+      pilot:['landing','pilot'], hr:['hr',null], roi:['hr','hr-roi'], radar:['hr','hr-radar'],
+      employee:['employee',null], vote:['employee','emp-vote'], credits:['employee','emp-credits'],
+      family:['employee','emp-family'], bank:['employee','emp-bank'], wallet:['employee','emp-home']
+    };
+    var dest=map[act]; if(!dest)return;
+    solaClose(false);
+    go(dest[0]);
+    if(dest[1]){
+      if(dest[0]==='landing'||authed[dest[0]]){
+        setTimeout(function(){
+          var el=document.getElementById(dest[1]);
+          if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+        },480);
+      }else{
+        showToast('Sign in with any username and password — Sola will be waiting in the corner.');
+      }
+    }
+  }
+  function solaLeading(){
+    var top=sortedCandidates('company')[0];
+    return {title:top.title,votes:ballotState.votes.company[top.id],total:ballotTotal('company'),voted:ballotState.voted.company,eligible:ballotState.eligible.company};
+  }
+  function solaRespond(intent){
+    var lead, bal;
+    switch(intent){
+      case 'role:hr':
+        solaRole='hr';
+        solaBotSay("Perfect — I speak fluent People-team.\n\nIn this demo company, belonging is **78/100**, participation is **84%**, and sample attrition is down to **13.4%** from 17.8% pre-SoulDesk. What's your biggest headache right now?",
+          [['Attrition is hurting us','intent:attrition'],['Engagement feels flat','intent:engagement'],['Justify the budget / ROI','intent:roi'],['Book a pilot','intent:pilot']],
+          [['Open HR dashboard','hr',true],['See risk radar','radar']]);
+        break;
+      case 'role:employee':
+        solaRole='employee';
+        solaBotSay("Lovely to meet you. Here's your SoulDesk in one line: **vote together** on the moments everyone shares, and spend **your own credits** on personal benefits — privately.\n\nWhat shall we do first?",
+          [['Vote for Fun Friday','intent:vote'],['My credits','intent:credits'],['Family days','intent:family'],['Wellbeing','intent:wellbeing'],['Bank benefits','intent:bank']],
+          [['Open my SoulDesk','employee',true]]);
+        break;
+      case 'role:explore':
+        solaRole='explore';
+        solaBotSay("Great — no pitch deck, I promise. SoulDesk helps companies keep people by making belonging real: experiences, family moments and wellbeing, decided by employees and measured for HR.\n\nWhere do you want to start?",
+          [['60-second tour','intent:tour'],['What is SoulDesk?','intent:what'],['Pricing','intent:pricing'],['How it works','intent:how']],
+          [['See the overview','overview',true]]);
+        break;
+      case 'intent:tour':
+        solaBotSay("**1 of 3 — The problem.** India attrition was **17.1% in 2025** (Aon), and replacing one employee can cost **0.5–2× their annual salary** (Gallup). People rarely leave only for money — they leave when they stop belonging.",null,null,function(){
+          solaBotSay("**2 of 3 — The SoulDesk way.** HR sets the budget. Employees **vote** on shared moments like Fun Fridays and outings, and spend personal **credits** on therapy, fitness and family days. We run the vendors and logistics.",null,null,function(){
+            solaBotSay("**3 of 3 — The proof.** HR watches belonging, participation and team-level risk signals — **aggregate only, never individual surveillance**. Start with one team, one quarter, one agreed metric.",
+              [['Book a pilot','intent:pilot'],['Pricing','intent:pricing'],['Try the HR dashboard','intent:dashboard'],['Main menu','intent:menu']],
+              [['Book a pilot','pilot',true],['See pricing','pricing']]);
+          });
+        });
+        break;
+      case 'intent:what':
+        solaBotSay("SoulDesk is an **employee belonging & retention platform** for 200–2,000 employee IT, GCC and startup teams in India.\n\nInstead of forgettable annual days, the same HR budget becomes year-round moments: team outings, family days, wellbeing, recognition — plus analytics that show which teams are drifting before resignations arrive.",
+          solaFollowChips(),[['How it works','how',true],['See pricing','pricing']]);
+        break;
+      case 'intent:how':
+        solaBotSay("Three steps:\n\n**01 — HR sets policy & budget.** Per-employee budget, rules and approvals in the HR console.\n**02 — Employees vote, then celebrate.** Shared moments by majority vote; personal benefits from each wallet. SoulDesk handles vendors, travel and logistics.\n**03 — You watch belonging rise.** Participation, belonging scores and team risk signals in your dashboard.",
+          solaFollowChips(),[['See how it works','how',true],['Book a pilot','pilot']]);
+        break;
+      case 'intent:pricing':
+        solaBotSay("Simple per-employee pricing (hypothesis being validated with pilot customers):\n\n**Belong ₹150** · **Thrive ₹275** (most popular) · **Signature ₹400** per employee/month — plus your own experience budget, suggested **₹6,000–25,000 per employee/year**, which employees spend through SoulDesk.\n\nIt pays for itself by preventing exits — the ROI calculator shows your break-even.",
+          [['Show me the ROI','intent:roi'],['Book a pilot','intent:pilot'],['Main menu','intent:menu']],
+          [['See pricing','pricing',true],['ROI calculator','roi']]);
+        break;
+      case 'intent:pilot':
+        solaBotSay("My favourite answer. A pilot is **one team, one quarter**, against a success metric we agree upfront — participation, belonging score, or regretted exits. If it doesn't move, you don't continue.\n\nRoughly how big is your company?",
+          [['200–500 employees','size:200–500 employees'],['500–1,000 employees','size:500–1,000 employees'],['1,000–2,000 employees','size:1,000–2,000 employees'],['2,000+ employees','size:2,000+ employees']],
+          [['Book a pilot','pilot',true]]);
+        break;
+      case 'intent:attrition':
+        solaBotSay("Then you're exactly who SoulDesk is built for. Replacing one employee costs **0.5–2× annual salary** — so preventing even a handful of regretted exits funds the whole programme.\n\nIn this sample company, attrition is **13.4%** vs India's **17.1%** benchmark, and the risk radar flags drifting teams early. How big is your company?",
+          [['200–500 employees','size:200–500 employees'],['500–1,000 employees','size:500–1,000 employees'],['1,000–2,000 employees','size:1,000–2,000 employees'],['2,000+ employees','size:2,000+ employees']],
+          [['Open risk radar','radar',true],['ROI calculator','roi']]);
+        break;
+      case 'intent:engagement':
+        solaBotSay("Flat engagement is usually a belonging problem in disguise — Gallup found only **21%** of employees engaged globally.\n\nSoulDesk lifts it with moments people choose themselves: in this demo, **84% participation** and a belonging score of **78/100**, up 9 points in a quarter. HR sees team-level signals only — never individual scores.",
+          [['Attrition is hurting us','intent:attrition'],['Show me the ROI','intent:roi'],['Book a pilot','intent:pilot'],['Main menu','intent:menu']],
+          [['Open HR dashboard','hr',true]]);
+        break;
+      case 'intent:roi':
+        solaBotSay("Here's the maths your CFO will like: platform fee + experience budget, divided by the cost of one exit (**0.5–2× salary**), equals the exits you must prevent to break even. For most teams it's a **small single-digit percentage** of current exits.\n\nTry it with your own headcount, salary and attrition in the calculator — it updates live.",
+          [['Pricing','intent:pricing'],['Book a pilot','intent:pilot'],['Main menu','intent:menu']],
+          [['Open ROI calculator','roi',true],['See pricing','pricing']]);
+        break;
+      case 'intent:vote':
+        lead=solaLeading();
+        solaBotSay("Democracy, but fun. Shared moments aren't booked by one person — **everyone votes, majority wins**, and the winner is finalised for all. No credits needed, and you can change your vote until the ballot closes.\n\nRight now **"+lead.title+"** leads the January Fun Friday ballot with **"+lead.votes+" votes**. "+lead.voted+" of "+lead.eligible+" employees have voted.",
+          [["What's leading?",'intent:leading'],['How does voting work?','intent:how-vote'],['My credits','intent:credits'],['Main menu','intent:menu']],
+          [['Open the ballot','vote',true]]);
+        break;
+      case 'intent:leading':
+        lead=solaLeading();
+        solaBotSay("**"+lead.title+"** is leading with **"+lead.votes+" of "+lead.total+" votes** ("+Math.round(lead.votes/lead.total*100)+"%). Turnout is "+lead.voted+" of "+lead.eligible+" employees — voting earns **+50 belonging points**, so your vote literally counts twice.",
+          [['My credits','intent:credits'],['Family days','intent:family'],['Main menu','intent:menu']],
+          [['Cast my vote','vote',true]]);
+        break;
+      case 'intent:how-vote':
+        solaBotSay("One person, one vote — company-wide or team ballots. You can **move your vote** anytime before closing, the majority winner is finalised for everyone, and SoulDesk books it end-to-end.\n\nYour individual vote is never shown to HR — only turnout and totals.",
+          [["What's leading?",'intent:leading'],['My credits','intent:credits'],['Main menu','intent:menu']],
+          [['Open the ballot','vote',true]]);
+        break;
+      case 'intent:credits':
+        bal=document.getElementById('wallet-bal').textContent;
+        solaBotSay("Your wallet holds **"+bal+" credits** (≈ ₹"+bal+") for personal benefits — therapy, fitness, learning, recovery days.\n\nNo voting, no approval, and **completely private**: HR never sees what you chose. Shared events like Fun Friday don't touch your credits at all.",
+          [['Wellbeing options','intent:wellbeing'],['Family days','intent:family'],['Bank benefits','intent:bank'],['Main menu','intent:menu']],
+          [['Spend my credits','credits',true],['My wallet','wallet']]);
+        break;
+      case 'intent:wellbeing':
+        solaBotSay("Care that actually gets used — booked privately from your credits, in two taps. What kind of recharge are you after?",
+          [['Therapy / coaching','intent:well-therapy'],['Fitness','intent:well-fitness'],['Recovery day','intent:well-recovery'],['Main menu','intent:menu']],
+          [['Browse wellbeing','credits',true]]);
+        break;
+      case 'intent:well-therapy':
+        solaBotSay("Therapy and coaching sessions are redeemable from your credits and **invisible to your employer** — not the booking, not the topic, nothing. In production you'd pick a therapist and time that suits you; in this demo, browse the catalogue to see how it feels.",
+          [['My credits','intent:credits'],['Family days','intent:family'],['Main menu','intent:menu']],
+          [['Browse wellbeing','credits',true]]);
+        break;
+      case 'intent:well-fitness':
+        solaBotSay("Fitness challenges, gym and activity passes come from your personal credits — your choice, your pace. Team challenges earn belonging points too, if friendly competition is your thing.",
+          [['My credits','intent:credits'],['Vote for Fun Friday','intent:vote'],['Main menu','intent:menu']],
+          [['Browse fitness','credits',true]]);
+        break;
+      case 'intent:well-recovery':
+        solaBotSay("Sometimes belonging means rest. Recovery experiences — spa days, retreats, slow weekends — are bookable from your credits, privately. No manager approval, no explanations.",
+          [['My credits','intent:credits'],['Family days','intent:family'],['Main menu','intent:menu']],
+          [['Browse recovery','credits',true]]);
+        break;
+      case 'intent:family':
+        solaBotSay("Our favourite differentiator: when the family feels the company cares, leaving gets harder.\n\nYou have **3 Family Days left for 2027** in this demo. The family fund covers **50% of every outing**; your credits cover the rest. Plan one around a birthday, anniversary or just a free Saturday.",
+          [['My credits','intent:credits'],['Vote for Fun Friday','intent:vote'],['Main menu','intent:menu']],
+          [['Plan a family day','family',true]]);
+        break;
+      case 'intent:bank':
+        solaBotSay("Through SoulDesk's partner banks, employees unlock **preferential loan rates** negotiated upfront — you deal only with SoulDesk, the bank deals with us. Lower EMIs, no cost to your employer.\n\nYour employer never sees your salary, loan or financial data — aggregate uptake only. Rates in this demo are illustrative samples; SoulDesk is not a bank or lender.",
+          [['Is my data private?','intent:privacy'],['My credits','intent:credits'],['Main menu','intent:menu']],
+          [['See bank benefits','bank',true]]);
+        break;
+      case 'intent:privacy':
+        solaBotSay("Privacy is the product, not a footnote.\n\n**HR sees:** team participation, belonging and turnout, budget use, aggregate uptake.\n**HR never sees:** who booked therapy, individual votes or scores, family details, salary or loan data.\n\nNo individual “flight risk” labels — ever. That's how trust (and honest participation) survives.",
+          solaFollowChips(),
+          solaRole==='employee'?[['Open my SoulDesk','employee',true]]:[['Open HR dashboard','hr',true]]);
+        break;
+      case 'intent:login':
+        solaBotSay("Easy — in this demo, **any username and password works**. The login screens show example placeholders (like priya.nair@northwindtech.com) and a “Fill example” shortcut.\n\nPick a door:",
+          solaFollowChips(),
+          [['HR dashboard login','hr',true],['Employee login','employee']]);
+        break;
+      case 'intent:dashboard':
+        solaBotSay(solaRole==='employee'
+          ?"Your home base is the employee view: wallet, ballots, family planner and bank benefits. Sign in with any username and password in this demo."
+          :"The HR dashboard is where the magic gets measured: People Pulse, risk radar, budget planner, retention plays and the ROI calculator. Sign in with any username and password in this demo.",
+          solaFollowChips(),
+          solaRole==='employee'?[['Open employee view','employee',true]]:[['Open HR dashboard','hr',true],['ROI calculator','roi']]);
+        break;
+      case 'intent:human':
+        solaBotSay("Of course — a human from the founding team would love to talk. In production, the pilot form books that call within one business day. In this demo it doesn't send or store anything, but you can see exactly how it works.",
+          [['Book a pilot','intent:pilot'],['Pricing','intent:pricing'],['Main menu','intent:menu']],
+          [['Talk to the team','pilot',true]]);
+        break;
+      case 'intent:hello':
+        solaBotSay("Hello! Good to see you. Shall we talk retention, voting, credits — or take the 60-second tour?",
+          solaRole?solaFollowChips():[['I lead HR / People','role:hr'],["I'm an employee",'role:employee'],['Just exploring','role:explore'],['60-second tour','intent:tour']]);
+        break;
+      case 'intent:thanks':
+        solaBotSay("Anytime — that's literally what I'm here for. Anything else: pricing, a pilot, your credits, or the Fun Friday ballot?",
+          solaFollowChips());
+        break;
+      case 'intent:bye':
+        solaBotSay("See you soon. I'll be right here in the corner whenever belonging needs a hand. 👋",
+          [['Main menu','intent:menu']]);
+        break;
+      case 'intent:menu':
+        if(!solaRole){
+          solaBotSay("Back to the start, then. Who am I chatting with?",
+            [['I lead HR / People','role:hr'],["I'm an employee",'role:employee'],['Just exploring','role:explore']]);
+        }else{
+          solaBotSay("Of course. What next?",solaFollowChips());
+        }
+        break;
+      default:
+        solaBotSay("I want to get that exactly right — I'm running a **guided demo flow** for now, so I shine brightest on SoulDesk topics: attrition, ROI, pricing, pilots, voting, credits, family days and bank benefits.\n\nTry one of these, or rephrase and I'll do my best:",
+          solaFollowChips());
+    }
+  }
+  function solaHandleValue(value,label){
+    if(value.indexOf('size:')===0){
+      var size=value.slice(5);
+      solaBotSay("**"+size+"** — a sweet spot for SoulDesk. We'd start with one department where attrition hurts most, run one quarter, and measure participation, belonging and regretted exits against the metric we agree upfront.\n\nWant to see the numbers for a team your size, or book the pilot conversation?",
+        [['Show me the ROI','intent:roi'],['Pricing','intent:pricing'],['Main menu','intent:menu']],
+        [['Book a pilot','pilot',true],['ROI calculator','roi']]);
+      return;
+    }
+    solaRespond(value);
+  }
+  function solaHandleText(raw){
+    var t=' '+raw.toLowerCase()+' ';
+    function has(re){return re.test(t)}
+    if(has(/\b(restart|start over|main menu|menu)\b/))return solaRespond('intent:menu');
+    if(has(/\b(pilot|book a demo|demo call|talk to sales|get started|sign up)\b/))return solaRespond('intent:pilot');
+    if(has(/\b(roi|return on investment|break.?even|pay for itself|business case)\b/))return solaRespond('intent:roi');
+    if(has(/\b(price|pricing|cost|fee|plan|plans|per employee|subscription)\b/))return solaRespond('intent:pricing');
+    if(has(/\b(attrition|turnover|resign|leaving|retention|retain|quitting)\b/))return solaRespond('intent:attrition');
+    if(has(/\b(engagement|engaged|belonging|morale|culture|disengaged)\b/))return solaRespond('intent:engagement');
+    if(has(/\b(leading|winning|who is ahead|results)\b/)&&has(/\b(vote|ballot|fun friday|leading|winning)\b/))return solaRespond('intent:leading');
+    if(has(/\b(vote|voting|ballot|fun friday|democratic)\b/))return solaRespond('intent:vote');
+    if(has(/\b(credit|credits|wallet|points|balance)\b/))return solaRespond('intent:credits');
+    if(has(/\b(family|parents|kids|children|spouse)\b/))return solaRespond('intent:family');
+    if(has(/\b(bank|loan|emi|interest rate|financial)\b/))return solaRespond('intent:bank');
+    if(has(/\b(therapy|therapist|coaching|mental health)\b/))return solaRespond('intent:well-therapy');
+    if(has(/\b(wellbeing|wellness|fitness|gym|yoga|health)\b/))return solaRespond('intent:wellbeing');
+    if(has(/\b(privacy|private|data|surveillance|track|tracking|gdpr)\b/))return solaRespond('intent:privacy');
+    if(has(/\b(login|log in|sign in|password|username)\b/))return solaRespond('intent:login');
+    if(has(/\b(dashboard|console|analytics|report)\b/))return solaRespond('intent:dashboard');
+    if(has(/\b(tour|walkthrough|show me around)\b/))return solaRespond('intent:tour');
+    if(has(/how (does|do|it)|how it works/))return solaRespond('intent:how');
+    if(has(/what is souldesk|about souldesk|what do you do/))return solaRespond('intent:what');
+    if(has(/\b(human|person|contact|call me|founder|team)\b/))return solaRespond('intent:human');
+    if(has(/\d[\d,]*\s*(employees|people|headcount|staff)/)){
+      return solaHandleValue('size:'+raw.trim(),raw);
+    }
+    if(!solaRole&&has(/\b(hr|people team|human resources|chro)\b/))return solaRespond('role:hr');
+    if(!solaRole&&has(/\bemployee\b/))return solaRespond('role:employee');
+    if(!solaRole&&has(/\b(exploring|just looking|browsing|curious)\b/))return solaRespond('role:explore');
+    if(has(/^\s*(hi|hello|hey|namaste)\b/))return solaRespond('intent:hello');
+    if(has(/\b(thank|thanks|great|awesome|nice)\b/))return solaRespond('intent:thanks');
+    if(has(/\b(bye|goodbye|see you)\b/))return solaRespond('intent:bye');
+    solaRespond('intent:fallback');
+  }
+
+  solaLauncher.addEventListener('click',solaOpen);
+  document.getElementById('sola-close').addEventListener('click',function(){solaClose(true)});
+  document.getElementById('sola-restart').addEventListener('click',function(){
+    solaStart();
+    if(window.innerWidth>640)solaInput.focus();
+  });
+  document.getElementById('sola-teaser-cta').addEventListener('click',solaOpen);
+  document.getElementById('sola-teaser-close').addEventListener('click',function(){
+    solaTeaser.hidden=true;
+    solaBadge.style.display='none';
+  });
+  document.getElementById('sola-form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var text=solaInput.value.trim();
+    if(!text)return;
+    solaInput.value='';
+    solaUserSay(text);
+    solaHandleText(text);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&solaIsOpen)solaClose(true);
+  });
+  setTimeout(function(){
+    if(!solaStarted&&!solaIsOpen)solaTeaser.hidden=false;
+  },1400);
+  setTimeout(function(){ solaTeaser.hidden=true; },18000);
 
 })();
 </script>
