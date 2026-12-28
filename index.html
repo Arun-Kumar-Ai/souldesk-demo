@@ -113,8 +113,19 @@ footer .logo-mark svg{width:25px;height:25px}
 .hero{margin-top:28px;padding:52px 48px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,#2A251C 100%);border:1px solid var(--navy2);border-radius:28px;color:#fff;box-shadow:var(--shadow)}
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding:36px 26px}}
 .eyebrow{font-weight:800;font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--primary)}
-.hero h1{font-size:clamp(2.5rem,6vw,4.3rem);margin:14px 0 18px;color:#fff}
-.hero .eyebrow{color:#D9BE8C}
+.hero h1{font-size:clamp(2.5rem,6vw,4.3rem);margin:8px 0 18px;color:#fff}
+/* belonging thread: people-dots on one line; the stray dot drifts back and joins */
+.hero-thread{display:block;width:min(268px,72%);height:44px;margin-bottom:2px}
+.hero-thread .thread{fill:none;stroke:rgba(200,169,106,.55);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:290;animation:threadDraw 1.5s ease both}
+.hero-thread .dot{transform-box:fill-box;transform-origin:center;animation:dotIn .55s cubic-bezier(.2,1.4,.4,1) both}
+.hero-thread .dot.cream{fill:#EDE9E0}
+.hero-thread .dot.gold{fill:var(--accent)}
+.hero-thread .stray{fill:var(--accent);transform-box:fill-box;transform-origin:center;animation:strayJoin 1.7s cubic-bezier(.3,.7,.3,1) 1s both}
+.hero-thread .ring{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:0;transform-box:fill-box;transform-origin:center;animation:ringPulse 3.8s ease-out 2.9s infinite}
+@keyframes threadDraw{from{stroke-dashoffset:290}to{stroke-dashoffset:0}}
+@keyframes dotIn{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes strayJoin{0%{opacity:.35;transform:translate(17px,-16px) scale(.82);fill:#8A8578}55%{opacity:1}100%{opacity:1;transform:translate(0,0) scale(1);fill:var(--accent)}}
+@keyframes ringPulse{0%{opacity:.75;transform:scale(.7)}38%{opacity:0;transform:scale(3)}100%{opacity:0;transform:scale(3)}}
 .hero h1 .accent{color:var(--accent)}
 .hero p.lead{font-size:1.13rem;color:#D8D4CC;max-width:34rem;margin:0 0 26px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -851,7 +862,17 @@ footer{padding-bottom:118px}
   <div class="wrap">
     <div class="hero">
       <div>
-        <div class="eyebrow">Employee belonging &amp; retention platform</div>
+        <svg class="hero-thread" viewBox="0 0 268 44" aria-hidden="true" focusable="false">
+          <path class="thread" d="M4 31 C 55 19, 105 39, 155 27 S 232 19, 248 26"/>
+          <circle class="dot cream" cx="14" cy="29" r="5" style="animation-delay:.15s"/>
+          <circle class="dot gold" cx="54" cy="24" r="5" style="animation-delay:.3s"/>
+          <circle class="dot cream" cx="94" cy="31" r="5" style="animation-delay:.45s"/>
+          <circle class="dot cream" cx="133" cy="31" r="5" style="animation-delay:.6s"/>
+          <circle class="dot gold" cx="172" cy="25" r="5" style="animation-delay:.75s"/>
+          <circle class="dot cream" cx="210" cy="22" r="5" style="animation-delay:.9s"/>
+          <circle class="ring" cx="248" cy="26" r="6"/>
+          <circle class="stray" cx="248" cy="26" r="5.5"/>
+        </svg>
         <h1 class="serif">Turn attrition<br>into <span class="accent">retention.</span></h1>
         <p class="hero-hook">People rarely quit a salary.<br>They quit feeling <span class="hl">invisible.<svg viewBox="0 0 120 8" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6 Q 60 0 118 5"/></svg></span></p>
         <p class="hero-stay">SoulDesk gives your people a reason to stay for
